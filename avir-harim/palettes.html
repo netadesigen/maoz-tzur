@@ -48,6 +48,14 @@ h3{font-size:19px;margin-bottom:10px}
 .cmp{display:grid;gap:10px}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #DCE2E9;font-size:15px}
 .row b{font-weight:700}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.tc{border-radius:16px;overflow:hidden;background:#fff}
+.tc .hd{background:#0F4C5C;color:#F3F6F5;padding:18px;display:grid;gap:8px}
+.tc .hd small{font-size:13px;font-weight:700}
+.tc .hd strong{font-size:18px;line-height:1.25}
+.tc .hd svg{width:100%;height:46px}
+.tc .ft{padding:12px 14px;font-size:14px;display:grid;gap:2px}
+.tc .bar{display:grid;grid-template-columns:6fr 3fr 1.4fr 1fr;height:14px}
 @media(max-width:600px){.mock{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -58,6 +66,12 @@ h3{font-size:19px;margin-bottom:10px}
 </div></header>
 
 <main class="band"><div class="wrap">
+<section id="tints" style="margin-bottom:48px">
+<h2 style="font-size:clamp(28px,4vw,40px);font-weight:900">ב׳ · טורקיז עמוק עם חמישה גוונים לצבע הבהיר</h2>
+<p class="note" style="margin:.5em 0 22px">הטורקיז והצהוב נשארים. רק צבע התמיכה הבהיר מתחלף. הוא מופיע בכותרות קטנות, באייקונים, בקווי הרכס ובפס על הרכב. בכל הגוונים הניגודיות על טורקיז עוברת <bdi dir="ltr">4.5:1</bdi>.</p>
+<div class="tg" id="tg"></div>
+</section>
+
 <div class="opts" id="opts"></div>
 
 <section style="margin-top:44px">
@@ -93,6 +107,19 @@ const mark=(c1,c2,txt)=>`<g><polyline points="-46,10 -22,-14 -8,0 10,-22 46,10" 
 const shirt=p=>`<svg viewBox="0 0 220 220" role="img" aria-label="חולצה בצבע ${p.shirt==='#0E2A47'?'נייבי':'נייבי כהה'} עם לוגו לבן"><rect width="220" height="220" fill="${p.base}"/><path d="M70 30 L40 42 L14 80 L44 98 L54 84 L54 200 L166 200 L166 84 L176 98 L206 80 L180 42 L150 30 Q110 56 70 30Z" fill="${p.shirt}"/><path d="M54 84 L44 98 L14 80" fill="none" stroke="#0003"/><g transform="translate(110 120) scale(.75)">${mark('#F4F7FA',p.cta,'#F4F7FA')}</g></svg>`;
 
 const van=p=>`<svg viewBox="0 0 400 170" role="img" aria-label="רכב עבודה ממותג"><rect width="400" height="170" fill="${p.base}"/><path d="M30 40 H260 L330 80 L370 92 V130 H30Z" fill="#fff" stroke="#0002"/><path d="M260 40 L330 80 H260Z" fill="#cfe0ea"/><rect x="30" y="104" width="340" height="18" fill="${p.van}"/><rect x="30" y="104" width="90" height="18" fill="${p.cta}"/><g transform="translate(150 66) scale(.7)">${mark(p.main,p.cta,p.ink)}</g><circle cx="90" cy="134" r="18" fill="#22303d"/><circle cx="300" cy="134" r="18" fill="#22303d"/><circle cx="90" cy="134" r="7" fill="#aab"/><circle cx="300" cy="134" r="7" fill="#aab"/></svg>`;
+
+const T=[
+['מנטה קרירה (הנוכחי)','#7ED3C4','5.4','ירקרק ורענן. הכי "מזגן"'],
+['תכלת קרח','#8FD3E6','5.7','כחלחל ונקי. מתחבר לתכלת של הלוגו הישן'],
+['אקווה','#5EC4D6','4.7','הכי רווי וחי. בולט על רכב ושילוט'],
+['קרחון','#B9E4EA','6.9','הכי בהיר ושקט. מרגיש יוקרתי ואוורירי'],
+['מרווה','#A8DCC8','6.2','ירוק רך של טבע והרים. חם יותר']];
+document.getElementById('tg').innerHTML=T.map(([n,c,r,d])=>`<div class="tc">
+ <div class="hd"><small style="color:${c}">מיזוג אוויר לפרויקטים</small><strong>מערכות מיזוג אוויר לפרויקטי מגורים</strong>
+ <svg viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 40,14 62,28 96,4 140,34 170,20 200,38" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="10" r="5" fill="#F5B82E"/></svg>
+ <button class="btn" type="button" style="background:#F5B82E;color:#10233A;font-size:14px;padding:10px 14px">שליחת תוכניות בוואטסאפ</button></div>
+ <div class="bar"><i style="background:#F3F6F5"></i><i style="background:#0F4C5C"></i><i style="background:${c}"></i><i style="background:#F5B82E"></i></div>
+ <div class="ft"><b>${n}</b><bdi dir="ltr">${c}</bdi><span style="color:#4A5868">${d}</span><span>על טורקיז: <b>${r}:1 ✓</b></span></div></div>`).join('');
 
 document.getElementById('opts').innerHTML=P.map(p=>`
 <article class="opt" style="--card:${p.main};--on:${p.on}">
