@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>אויר הרים – פלטה</title>
-<meta name="claude:search" content="פלטת צבעים של שלושה צבעים למיתוג קבלן מיזוג אוויר: בהיר, טורקיז עמוק וצהוב שמש, ביחס 60/30/10, עם שקיפויות קבועות. מוצגת על חולצה, מסך פתיחה של אתר ורכב, עם טבלת ניגודיות. פלטת מותג לפי שיטה של שלושה צבעים.">
+<meta name="claude:search" content="שתי פלטות של שלושה צבעים למיתוג קבלן מיזוג אוויר: טורקיז עמוק עם צהוב שמש, מול טורקיז עמוק עם תכלת קרח. כל פלטה ביחס 60/30/10 עם שקיפויות קבועות, מוצגת על חולצה, מסך פתיחה של אתר ורכב, עם טבלת ניגודיות. דף בחירה בין שתי פלטות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--L:#F3F6F5;--D:#0E3B47;--Y:#F5B82E;--mute:#0E3B47b3}
+:root{color-scheme:light;--L:#F3F6F5;--D:#0E3B47;--mute:#0E3B47b3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--L);color:var(--D);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
@@ -16,96 +16,89 @@ h1,h2,h3{line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin-inline:auto}
 header.band{background:var(--D);color:var(--L)}
 header h1{font-size:clamp(32px,5vw,50px);font-weight:900}
-header p{max-width:64ch;color:#F3F6F599;margin:.6em 0 0}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.c{border-radius:18px;padding:22px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
-.c b{font-size:24px;font-weight:900}
-.c span{font-size:15px}
-.c bdi{font-size:15px;opacity:.85}
-.ratio{display:grid;grid-template-columns:6fr 3fr 1fr;height:56px;border-radius:12px;overflow:hidden;margin-top:16px;border:1px solid #0E3B4726}
-.ratio div{display:flex;align-items:center;padding-inline:12px;font-weight:700;font-size:14px}
-h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin:48px 0 14px}
-.note{color:var(--mute);max-width:72ch;margin:0 0 14px}
-.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.t{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #0E3B471a;font-size:13px}
-.t i{display:block;height:54px}
-.t span{display:block;padding:8px 10px}
-.mock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:16px;align-items:stretch}
-.mock svg{width:100%;height:100%;display:block;border-radius:14px}
-.hero{border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:var(--D);color:var(--L)}
-.hero small{font-size:13px;color:#F3F6F599;font-weight:700}
-.hero strong{font-size:22px;line-height:1.2}
-.btn{align-self:flex-start;border:0;border-radius:10px;padding:12px 18px;font:700 16px Rubik,sans-serif;min-height:44px;background:var(--Y);color:var(--D)}
-table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden}
-td,th{padding:10px 12px;border-bottom:1px solid #0E3B4714;text-align:start}
-th{font-weight:400;color:var(--mute)}
-.sample{display:inline-block;padding:2px 10px;border-radius:6px;font-weight:700}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.rule{background:#fff;border-radius:14px;padding:18px}
-.rule b{display:block;margin-bottom:4px}
-.out{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.out li{display:flex;gap:10px;align-items:center}
-.out i{width:28px;height:28px;border-radius:8px;flex:none;position:relative}
-.out i::after{content:"";position:absolute;inset:12px -3px;background:var(--D);transform:rotate(-35deg)}
-@media(max-width:800px){.mock{grid-template-columns:1fr}.three{grid-template-columns:1fr}.c{min-height:140px}}
+header p{max-width:66ch;color:#F3F6F5a6;margin:.6em 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:28px;align-items:start}
+.opt{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #0E3B471f}
+.head{padding:26px 26px 20px}
+.head h2{font-size:34px;font-weight:900}
+.head p{margin:.4em 0 0;color:var(--mute)}
+.three{display:grid;grid-template-columns:5fr 3fr 2.6fr;min-height:150px}
+.three div{padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;gap:2px}
+.three b{font-size:17px}
+.body{padding:24px 26px 28px;display:grid;gap:24px}
+.mock{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.mock svg{width:100%;height:100%;display:block;border-radius:12px}
+.hero{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:center;background:var(--D);color:var(--L)}
+.hero small{font-size:13px;font-weight:700}
+.hero strong{font-size:20px;line-height:1.2}
+.btn{align-self:flex-start;border:0;border-radius:10px;padding:11px 16px;font:700 15px Rubik,sans-serif;min-height:44px;color:var(--D)}
+.van svg{width:100%;display:block;border-radius:12px}
+h3{font-size:18px;margin-bottom:8px}
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.t{border-radius:10px;overflow:hidden;border:1px solid #0E3B471a;font-size:12.5px}
+.t i{display:block;height:38px}
+.t span{display:block;padding:6px 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 4px;border-bottom:1px solid #0E3B4714}
+.sample{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:13px}
+.feel{margin:0;padding:0 1.1em}
+.feel li{margin:.25em 0}
+.cmp{margin-top:44px}
+.cmp h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:12px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #0E3B4726;font-size:15px}
+.note{color:var(--mute);font-size:14px;max-width:80ch;margin-top:12px}
+@media(max-width:600px){.mock{grid-template-columns:1fr}.row{grid-template-columns:1fr}.tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>אויר הרים: פלטה של שלושה צבעים</h1>
-<p>לפי השיטה: בהיר, כהה עם גוון וצבע דומיננטי אחד, ביחס 60/30/10. הצבע הדומיננטי הוא גם הצבע של כל הכפתורים. כל גוון נוסף הוא שקיפות של אחד מהשלושה, לא צבע חדש. הלוגו, הפונט והכותרות כאן זמניים.</p>
+<h1>אויר הרים: שתי פלטות לבחירה</h1>
+<p>שתיהן לפי חוקי השיטה: שלושה צבעים בלבד (בהיר, כהה עם גוון ודומיננטי) ביחס 60/30/10. הצבע הדומיננטי הוא גם הצבע של כל הכפתורים, וכל גוון נוסף הוא שקיפות. הבהיר והכהה זהים בשתיהן, וההבדל הוא רק בצבע הדומיננטי. הלוגו, הפונט והכותרות כאן זמניים.</p>
 </div></header>
 
 <main class="band"><div class="wrap">
+<div class="opts" id="opts"></div>
 
-<div class="three">
- <div class="c" style="background:var(--L);border:1px solid #0E3B4726"><span>בהיר · רקע · 60%</span><b>ערפל הרים</b><bdi dir="ltr">#F3F6F5</bdi><span>"לבן" עם גוון קריר. אוויר נקי</span></div>
- <div class="c" style="background:var(--D);color:var(--L)"><span>כהה · טקסט ומשטחים · 30%</span><b>טורקיז עמוק</b><bdi dir="ltr">#0E3B47</bdi><span>הצבע המזהה. כחול וירוק, אוויר צלול של גובה</span></div>
- <div class="c" style="background:var(--Y)"><span>דומיננטי · כל הכפתורים · 10%</span><b>צהוב שמש</b><bdi dir="ltr">#F5B82E</bdi><span>השמש מהלוגו הישן. אנרגיה ופעולה</span></div>
-</div>
-<div class="ratio" aria-label="יחס 60/30/10"><div style="background:var(--L)">60%</div><div style="background:var(--D);color:var(--L)">30%</div><div style="background:var(--Y)">10%</div></div>
-
-<h2>בשימוש</h2>
-<div class="mock" id="mock"></div>
-
-<h2>השקיפויות הקבועות</h2>
-<p class="note">רק הערכים האלה, כדי שלא ייווצרו גוונים כמעט-זהים שנראים כמו טעות. הם מחליפים את התכלת, המנטה והנייבי שהיו קודם.</p>
-<div class="tr" id="tr"></div>
-
-<h2>ניגודיות</h2>
-<table><thead><tr><th>צירוף</th><th>דוגמה</th><th>יחס</th><th>שימוש</th></tr></thead><tbody id="cr"></tbody></table>
-<p class="note" style="margin-top:10px">נבדק לפי WCAG: לטקסט רגיל צריך 4.5:1 ומעלה. צהוב על רקע בהיר נכשל, ולכן הוא לא משמש לטקסט על בהיר.</p>
-
-<h2>מה ירד, ולמה</h2>
-<ul class="out" id="out"></ul>
-
-<h2>כללים</h2>
-<div class="rules">
- <div class="rule"><b>צבע אחד לכל הפעולות</b>כל כפתור, כולל וואטסאפ, בצהוב עם טקסט בטורקיז עמוק. לא בירוק של וואטסאפ.</div>
- <div class="rule"><b>לוגו בצבע אחד</b>על רקע כהה הלוגו בבהיר, ועל רקע בהיר בטורקיז עמוק. הצהוב רק בנקודת השמש.</div>
- <div class="rule"><b>החולצות הקיימות</b>לוגו בהיר על חולצה נייבי עובד בתוך הכלל של לוגו בצבע אחד. בהזמנה הבאה: חולצות בטורקיז עמוק.</div>
- <div class="rule"><b>בלי שחור ולבן טהורים</b>הטקסט בטורקיז עמוק, והרקע בערפל הרים.</div>
-</div>
-
+<section class="cmp">
+<h2>ההבדל</h2>
+<div class="row"><b>הסיפור</b><span><b>א׳:</b> אוויר הרים ושמש. אנרגיה, חום ויחס אישי</span><span><b>ב׳:</b> אוויר הרים וקור. שקט, ניקיון ודיוק</span></div>
+<div class="row"><b>שלוש המילים</b><span>מדויק ומקצועי (טורקיז), <b>אנרגטי</b> (צהוב)</span><span>מדויק ומקצועי חזק מאוד. "אנרגטי" עובר רק דרך הקול</span></div>
+<div class="row"><b>מהלוגו הישן</b><span>ממשיך את השמש הצהובה</span><span>ממשיך את התכלת</span></div>
+<div class="row"><b>בשטח</b><span>הצהוב בולט מרחוק על רכב ובשלט באתר בנייה</span><span>מונוכרומטי ואלגנטי. פחות בולט מרחוק</span></div>
+<div class="row"><b>מתחרים</b><span>אף אחד לא בטורקיז. הצהוב רחוק מהכתום של ש.נ</span><span>אף אחד לא בטורקיז. התכלת רחוקה מהתכלת של וייץ (שנוטה לכחול)</span></div>
+<div class="row"><b>ההמלצה</b><span><b>מומלץ.</b> רק בו יש את ה"אנרגטי" שישעי ביקש, והוא הכי בולט בשטח</span><span>אם רוצים מותג שקט ויוקרתי יותר</span></div>
+<p class="note">הניגודיות נבדקה לפי WCAG: 4.5:1 ומעלה לטקסט רגיל. הצבע הדומיננטי, בשתי הפלטות, לא משמש לטקסט על רקע בהיר: רק ככפתור עם טקסט כהה, או כהדגשה על רקע כהה.</p>
+</section>
 </div></main>
 
 <script>
 {
-const D='#0E3B47',Lt='#F3F6F5',Y='#F5B82E';
+const D='#0E3B47',Lt='#F3F6F5';
+const P=[
+{n:'א׳ · שמש',d:'טורקיז עמוק עם צהוב שמש',X:'#F5B82E',xn:'צהוב שמש',xr:'6.8',
+ feel:['חם ואנרגטי, ועדיין רציני','הצהוב ממשיך את השמש מהלוגו הישן','בולט מרחוק: רכב, שלט, כפתור וואטסאפ']},
+{n:'ב׳ · קרח',d:'טורקיז עמוק עם תכלת קרח',X:'#3FC1D6',xn:'תכלת קרח',xr:'5.7',
+ feel:['קריר, שקט ויוקרתי. הכי "מזגן"','מונוכרומטי: כל המשפחה כחולה-ירקרקה','התכלת ממשיכה את הצבע מהלוגו הישן']}];
 const mark=(c1,c2,txt)=>`<g><polyline points="-46,10 -22,-14 -8,0 10,-22 46,10" fill="none" stroke="${c1}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="-24" r="7" fill="${c2}"/><text x="0" y="40" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="22" fill="${txt}">אויר הרים</text></g>`;
-const shirt=`<svg viewBox="0 0 220 240" role="img" aria-label="חולצה בטורקיז עמוק עם לוגו בהיר"><rect width="220" height="240" fill="#fff"/><path d="M70 40 L40 52 L14 90 L44 108 L54 94 L54 214 L166 214 L166 94 L176 108 L206 90 L180 52 L150 40 Q110 66 70 40Z" fill="${D}"/><g transform="translate(110 132) scale(.75)">${mark(Lt,Y,Lt)}</g></svg>`;
-const hero=`<div class="hero"><small>כותרת לדוגמה</small><strong>מערכות מיזוג אוויר לפרויקטי מגורים</strong><span style="color:#F3F6F599">הכנות צנרת בשלד והתקנה בגמר</span><button class="btn" type="button">שליחת תוכניות בוואטסאפ</button></div>`;
-const van=`<svg viewBox="0 0 400 240" role="img" aria-label="רכב עבודה ממותג"><rect width="400" height="240" fill="#fff"/><path d="M30 70 H260 L330 110 L370 122 V170 H30Z" fill="${Lt}" stroke="#0E3B4733"/><path d="M260 70 L330 110 H260Z" fill="#0E3B4726"/><rect x="30" y="140" width="340" height="18" fill="${D}"/><rect x="30" y="140" width="70" height="18" fill="${Y}"/><g transform="translate(150 98) scale(.7)">${mark(D,Y,D)}</g><circle cx="90" cy="172" r="18" fill="${D}"/><circle cx="300" cy="172" r="18" fill="${D}"/><circle cx="90" cy="172" r="7" fill="${Lt}"/><circle cx="300" cy="172" r="7" fill="${Lt}"/></svg>`;
-document.getElementById('mock').innerHTML=shirt+hero+van;
-
-const T=[['טורקיז 100%',D,'כותרות, טקסט, משטחים כהים'],['טורקיז 70%','#0E3B47b3','טקסט משני על בהיר'],['טורקיז 15%','#0E3B4726','קווים ומסגרות'],['טורקיז 6%','#0E3B470f','רקע של אזור'],['בהיר 60% על כהה','#97ABAF','טקסט משני וקווי רכס על כהה'],['צהוב 20%','#F5B82E33','הדגשת שורה או תג']];
-document.getElementById('tr').innerHTML=T.map(([n,c,u])=>`<div class="t"><i style="background:${c}"></i><span><b>${n}</b><br>${u}</span></div>`).join('');
-
-const C=[['טורקיז על בהיר',D,Lt,'11.1','טקסט רץ וכותרות'],['טורקיז 70% על בהיר','#0E3B47b3',Lt,'4.7','טקסט משני'],['בהיר על טורקיז',Lt,D,'11.1','טקסט על משטח כהה'],['בהיר 60% על טורקיז','#97ABAF',D,'5.0','טקסט משני על כהה'],['טורקיז על צהוב',D,Y,'6.8','כל הכפתורים'],['צהוב על טורקיז',Y,D,'6.8','הדגשה על כהה']];
-document.getElementById('cr').innerHTML=C.map(([n,f,b,r,u])=>`<tr><td>${n}</td><td><span class="sample" style="color:${f};background:${b}">אויר הרים</span></td><td><b><bdi dir="ltr">${r}:1</bdi> ✓</b></td><td>${u}</td></tr>`).join('');
-
-const O=[['#10233A','נייבי לטקסט: הטורקיז העמוק עכשיו כהה מספיק לטקסט, ולא צריך צבע כהה נוסף'],['#8FD3E6','תכלת קרח, וכל הגוונים הבהירים: הוחלפו בשקיפות 60% של הצבע הבהיר'],['#0F4C5C','הטורקיז הקודם: הועמק ל-<bdi dir="ltr">#0E3B47</bdi>, כדי שישמש גם כטקסט']];
-document.getElementById('out').innerHTML=O.map(([c,t])=>`<li><i style="background:${c}"></i><span>${t}</span></li>`).join('');
+const shirt=X=>`<svg viewBox="0 0 220 230" role="img" aria-label="חולצה בטורקיז עמוק עם לוגו"><rect width="220" height="230" fill="${Lt}"/><path d="M70 34 L40 46 L14 84 L44 102 L54 88 L54 208 L166 208 L166 88 L176 102 L206 84 L180 46 L150 34 Q110 60 70 34Z" fill="${D}"/><g transform="translate(110 126) scale(.75)">${mark(Lt,X,Lt)}</g></svg>`;
+const van=X=>`<svg viewBox="0 0 400 150" role="img" aria-label="רכב עבודה ממותג"><rect width="400" height="150" fill="${Lt}"/><path d="M30 24 H260 L330 64 L370 76 V114 H30Z" fill="#fff" stroke="#0E3B4733"/><path d="M260 24 L330 64 H260Z" fill="#0E3B4726"/><rect x="30" y="88" width="340" height="16" fill="${D}"/><rect x="30" y="88" width="70" height="16" fill="${X}"/><g transform="translate(160 50) scale(.62)">${mark(D,X,D)}</g><circle cx="90" cy="118" r="17" fill="${D}"/><circle cx="300" cy="118" r="17" fill="${D}"/><circle cx="90" cy="118" r="6" fill="${Lt}"/><circle cx="300" cy="118" r="6" fill="${Lt}"/></svg>`;
+document.getElementById('opts').innerHTML=P.map(p=>{
+ const T=[['טורקיז 100%',D,'טקסט ומשטחים'],['טורקיז 70%','#0E3B47b3','טקסט משני'],['טורקיז 15%','#0E3B4726','קווים'],['בהיר 60% על כהה','#97ABAF','קווי רכס על כהה'],[p.xn+' 100%',p.X,'כפתורים'],[p.xn+' 20%',p.X+'33','הדגשה']];
+ const C=[['טורקיז על בהיר',D,Lt,'11.1'],['בהיר על טורקיז',Lt,D,'11.1'],['טורקיז על '+p.xn,D,p.X,p.xr],[p.xn+' על טורקיז',p.X,D,p.xr],['טורקיז 70% על בהיר','#0E3B47b3',Lt,'4.7']];
+ return `<article class="opt">
+ <div class="head"><h2>${p.n}</h2><p>${p.d}</p></div>
+ <div class="three">
+  <div style="background:${Lt};border-block:1px solid #0E3B471f"><span>בהיר · 60%</span><b>ערפל הרים</b><bdi dir="ltr">#F3F6F5</bdi></div>
+  <div style="background:${D};color:${Lt}"><span>כהה · 30%</span><b>טורקיז עמוק</b><bdi dir="ltr">#0E3B47</bdi></div>
+  <div style="background:${p.X}"><span>דומיננטי · 10%</span><b>${p.xn}</b><bdi dir="ltr">${p.X}</bdi></div>
+ </div>
+ <div class="body">
+  <div class="mock">${shirt(p.X)}<div class="hero"><small style="color:${p.X}">כותרת לדוגמה</small><strong>מערכות מיזוג אוויר לפרויקטי מגורים</strong><span style="color:#97ABAF;font-size:15px">הכנות צנרת בשלד והתקנה בגמר</span><button class="btn" type="button" style="background:${p.X}">שליחת תוכניות בוואטסאפ</button></div></div>
+  <div class="van">${van(p.X)}</div>
+  <div><h3>התחושה</h3><ul class="feel">${p.feel.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+  <div><h3>שקיפויות קבועות</h3><div class="tr">${T.map(([n,c,u])=>`<div class="t"><i style="background:${c}"></i><span><b>${n}</b><br>${u}</span></div>`).join('')}</div></div>
+  <div><h3>ניגודיות</h3><table><tbody>${C.map(([n,f,b,r])=>`<tr><td>${n}</td><td><span class="sample" style="color:${f};background:${b}">אויר הרים</span></td><td><b><bdi dir="ltr">${r}:1</bdi> ✓</b></td></tr>`).join('')}</tbody></table></div>
+ </div></article>`}).join('');
 }
 </script>
 </body>
