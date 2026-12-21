@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אויר הרים – פתיח ג׳ שרטוט טכני</title>
+<!-- הפונט טלם נטען מקומית לצילום המסך בלבד. אין להעלות את קבצי הפונט. -->
+<style>
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Light.otf);font-weight:300}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Regular.otf);font-weight:400}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Bold.otf);font-weight:700}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Black.otf);font-weight:900}
+:root{--bg:#F5F9FC;--ink:#12394F;--blue:#45A9DF;--sun:#F9BC16;--line:rgba(18,57,79,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Telem,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+/* header */
+header{position:absolute;inset:0 0 auto 0;height:108px;display:flex;align-items:center;gap:40px;padding:0 56px;z-index:5}
+header .logo{height:76px}
+nav{display:flex;gap:32px;font-size:17px;font-weight:400}
+nav a{color:var(--ink);text-decoration:none;opacity:.85}
+.h-actions{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+.phone{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;direction:ltr}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--ink);font-weight:700;border-radius:999px;text-decoration:none;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+header .pill{padding:12px 22px;font-size:16px}
+/* headline */
+.copy{position:absolute;top:122px;right:56px;left:56px;z-index:4}
+h1{font-size:clamp(64px,12vw,200px);line-height:.95;letter-spacing:-.01em}
+h1 .l{font-weight:300;display:block}
+h1 .b{font-weight:900;display:block}
+.sub{margin-top:28px;font-size:22px;line-height:1.45;max-width:560px;font-weight:400}
+.ctas{margin-top:28px;display:flex;align-items:center;gap:28px}
+.ctas .pill{padding:18px 30px;font-size:19px}
+.link{font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:3px}
+.proof{margin-top:26px;font-size:16px;opacity:.75;display:flex;gap:12px}
+.proof i{font-style:normal;color:var(--blue)}
+/* landscape */
+.land{position:absolute;inset:auto 0 0 0;height:45%;z-index:2}
+.land svg{width:100%;height:100%;display:block}
+.sun{position:absolute;z-index:1;border-radius:50%;background:var(--sun)}
+.pipes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pipes path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scroll{position:absolute;bottom:22px;left:56px;z-index:5;color:#fff;font-size:14px;display:flex;align-items:center;gap:8px;opacity:.9}
+.mbar,.burger,.pm{display:none}
+
+/* desktop composition */
+@media (min-width:900px){
+  .sun{width:300px;height:300px;left:170px;top:370px}
+}
+/* mobile */
+@media (max-width:600px){
+  header{height:68px;padding:0 18px;gap:12px}
+  header .logo{height:52px}
+  nav,.phone,header .pill{display:none}
+  .burger{display:block;margin-inline-start:auto;width:28px}
+  .burger span{display:block;height:2.5px;background:var(--ink);border-radius:2px;margin:6px 0}
+  .copy{top:92px;right:18px;left:18px}
+  h1{font-size:19.5vw}
+  .sub{font-size:17px;margin-top:18px}
+  .ctas{flex-direction:column;align-items:stretch;gap:16px;margin-top:22px}
+  .ctas .pill{justify-content:center;padding:16px;font-size:18px}
+  .link{align-self:center}
+  .proof{font-size:13px;margin-top:18px;flex-wrap:wrap;gap:6px 10px}
+  .land{height:32%}
+  .pd{display:none}.pm{display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 60%,#000 72%);mask-image:linear-gradient(to bottom,transparent 60%,#000 72%)}
+  .sun{width:120px;height:120px;left:26px;bottom:15%}
+  .scroll{display:none}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:9;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,249,252,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+  .mbar .w{background:var(--sun);color:var(--ink)}
+  .mbar .t{flex:0 0 auto;width:120px;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px}
+  .hero{height:calc(100svh - 70px)}
+}
+
+/* ===== גרסה כהה ===== */
+body{background:#12394F;color:#fff}
+.hero{background:radial-gradient(120% 90% at 20% 60%,#1B4C66 0%,#12394F 55%,#0C2A3B 100%)}
+nav a,.phone,.link,h1,.sub,.proof{color:#fff}
+nav a{opacity:.8}
+h1 .b{color:#fff}
+h1 .l{color:#BFE3F5}
+.sub{opacity:.88}
+.proof{opacity:.7}
+.proof i{color:#45A9DF}
+.link{border-color:#F9BC16}
+.burger span{background:#fff}
+.mbar{background:rgba(12,42,59,.94);border-top-color:rgba(255,255,255,.12)}
+.mbar .t{border-color:#fff;color:#fff}
+.sun{box-shadow:0 0 120px 30px rgba(249,188,22,.18)}
+
+.sun .ring{position:absolute;inset:-30%;width:160%;height:160%;overflow:visible}
+.air{position:absolute;z-index:1;width:170px;left:70px;top:230px;opacity:.85}
+@media (max-width:600px){.air{width:96px;left:auto;right:36px;top:auto;bottom:29%}}
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.02em;color:#F9BC16;margin-bottom:10px}
+@media (max-width:600px){.eyebrow{font-size:14px;margin-bottom:6px}}
+.build,.crane{transform-box:view-box}
+@media (max-width:600px){
+  .crane{display:none}
+  .build{transform-origin:300px 250px;transform:scale(.5)}
+}
+
+.copy{left:auto;width:min(760px,52%)}
+h1{font-size:clamp(64px,9.4vw,150px)}
+.vis{position:absolute;z-index:1}
+@media (max-width:600px){.copy{width:auto;left:18px}h1{font-size:19.5vw}}
+
+.hero{background-color:#12394F;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px}
+.vis{left:40px;top:130px;width:46%;height:calc(100% - 170px)}
+.vis svg{width:100%;height:100%}
+.vis .w{fill:none;stroke:#E8F4FB;stroke-width:1.6}
+.vis .thin{stroke-width:.8;opacity:.6}
+.vis .b{fill:none;stroke:#45A9DF;stroke-width:1.6}
+.vis .y{fill:none;stroke:#F9BC16;stroke-width:1.8;stroke-dasharray:6 5}
+.vis .t{fill:#BFE3F5;font-size:15px;font-family:Telem}
+@media (max-width:600px){.vis{left:10px;right:10px;width:auto;top:auto;bottom:6px;height:30%}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <header>
+    <img class="logo" src="assets/logo-header-dark.png" alt="אויר הרים – מיזוג אויר">
+    <nav><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></nav>
+    <div class="h-actions">
+      <a class="phone">054-658-9569</a>
+      <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>שליחת הודעה בוואטסאפ</a>
+    </div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </header>
+
+  
+
+  
+  <div class="vis"><svg viewBox="0 40 520 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <rect x="40" y="120" width="420" height="390" class="w"/>
+      <line x1="40" y1="198" x2="460" y2="198" class="w"/>
+      <line x1="40" y1="276" x2="460" y2="276" class="w"/>
+      <line x1="40" y1="354" x2="460" y2="354" class="w"/>
+      <line x1="40" y1="432" x2="460" y2="432" class="w"/>
+      <line x1="250.0" y1="120" x2="250.0" y2="510" class="w thin"/>
+      <line x1="10" y1="510" x2="500" y2="510" class="w"/>
+      <line x1="10" y1="510" x2="0" y2="520" class="w thin"/>
+      <line x1="24" y1="510" x2="14" y2="520" class="w thin"/>
+      <line x1="38" y1="510" x2="28" y2="520" class="w thin"/>
+      <line x1="52" y1="510" x2="42" y2="520" class="w thin"/>
+      <line x1="66" y1="510" x2="56" y2="520" class="w thin"/>
+      <line x1="80" y1="510" x2="70" y2="520" class="w thin"/>
+      <line x1="94" y1="510" x2="84" y2="520" class="w thin"/>
+      <line x1="108" y1="510" x2="98" y2="520" class="w thin"/>
+      <line x1="122" y1="510" x2="112" y2="520" class="w thin"/>
+      <line x1="136" y1="510" x2="126" y2="520" class="w thin"/>
+      <line x1="150" y1="510" x2="140" y2="520" class="w thin"/>
+      <line x1="164" y1="510" x2="154" y2="520" class="w thin"/>
+      <line x1="178" y1="510" x2="168" y2="520" class="w thin"/>
+      <line x1="192" y1="510" x2="182" y2="520" class="w thin"/>
+      <line x1="206" y1="510" x2="196" y2="520" class="w thin"/>
+      <line x1="220" y1="510" x2="210" y2="520" class="w thin"/>
+      <line x1="234" y1="510" x2="224" y2="520" class="w thin"/>
+      <line x1="248" y1="510" x2="238" y2="520" class="w thin"/>
+      <line x1="262" y1="510" x2="252" y2="520" class="w thin"/>
+      <line x1="276" y1="510" x2="266" y2="520" class="w thin"/>
+      <line x1="290" y1="510" x2="280" y2="520" class="w thin"/>
+      <line x1="304" y1="510" x2="294" y2="520" class="w thin"/>
+      <line x1="318" y1="510" x2="308" y2="520" class="w thin"/>
+      <line x1="332" y1="510" x2="322" y2="520" class="w thin"/>
+      <line x1="346" y1="510" x2="336" y2="520" class="w thin"/>
+      <line x1="360" y1="510" x2="350" y2="520" class="w thin"/>
+      <line x1="374" y1="510" x2="364" y2="520" class="w thin"/>
+      <line x1="388" y1="510" x2="378" y2="520" class="w thin"/>
+      <line x1="402" y1="510" x2="392" y2="520" class="w thin"/>
+      <line x1="416" y1="510" x2="406" y2="520" class="w thin"/>
+      <line x1="430" y1="510" x2="420" y2="520" class="w thin"/>
+      <line x1="444" y1="510" x2="434" y2="520" class="w thin"/>
+      <line x1="458" y1="510" x2="448" y2="520" class="w thin"/>
+      <line x1="472" y1="510" x2="462" y2="520" class="w thin"/>
+      <line x1="486" y1="510" x2="476" y2="520" class="w thin"/>
+      <rect x="100" y="86" width="46" height="30" rx="3" class="b"/><circle cx="116" cy="101" r="9" class="b"/>
+      <rect x="190" y="86" width="46" height="30" rx="3" class="b"/><circle cx="206" cy="101" r="9" class="b"/>
+      <rect x="310" y="86" width="46" height="30" rx="3" class="b"/><circle cx="326" cy="101" r="9" class="b"/>
+      <rect x="380" y="86" width="46" height="30" rx="3" class="b"/><circle cx="396" cy="101" r="9" class="b"/>
+      <path d="M123,116 V130 H236.0 M213,116 V130 M333,116 V136 H264.0 M403,116 V136" class="y"/>
+      <path d="M236.0,130 V480 M264.0,136 V480" class="y"/>
+      <path d="M236.0,142 H80 M264.0,148 H420" class="y"/>
+      <rect x="58" y="134" width="40" height="13" rx="2" class="w"/><rect x="402" y="140" width="40" height="13" rx="2" class="w"/>
+      <path d="M236.0,220 H80 M264.0,226 H420" class="y"/>
+      <rect x="58" y="212" width="40" height="13" rx="2" class="w"/><rect x="402" y="218" width="40" height="13" rx="2" class="w"/>
+      <path d="M236.0,298 H80 M264.0,304 H420" class="y"/>
+      <rect x="58" y="290" width="40" height="13" rx="2" class="w"/><rect x="402" y="296" width="40" height="13" rx="2" class="w"/>
+      <path d="M236.0,376 H80 M264.0,382 H420" class="y"/>
+      <rect x="58" y="368" width="40" height="13" rx="2" class="w"/><rect x="402" y="374" width="40" height="13" rx="2" class="w"/>
+      <path d="M236.0,454 H80 M264.0,460 H420" class="y"/>
+      <rect x="58" y="446" width="40" height="13" rx="2" class="w"/><rect x="402" y="452" width="40" height="13" rx="2" class="w"/>
+      <path d="M494,120 V510 M488,120 h12 M488,510 h12" class="w thin"/>
+      
+      <text x="460" y="72" class="t" text-anchor="start">מעבים על הגג</text>
+      <text x="460" y="544" class="t" text-anchor="start">חתך: הכנות צנרת בשלב השלד</text>
+      <text x="40" y="544" class="t" text-anchor="end">A-A</text>
+    </svg></div>
+  <div class="copy">
+    <p class="eyebrow">ליזמים ולקבלני ביצוע · בנייה רוויה וצמודי קרקע</p>
+    <h1><span class="l">מיזוג אויר</span><span class="b">לפרויקטים</span></h1>
+    <p class="sub">מערכות מיזוג לפרויקטי מגורים: הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
+    <div class="ctas">
+      <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a>
+      <a class="link">לפרויקטים שלנו ←</a>
+    </div>
+    <p class="proof"><span>אלפי מזגנים שהותקנו</span><i>·</i><span>מאות לקוחות מרוצים</span><i>·</i><span>בנימין, ירושלים והמרכז</span></p>
+  </div>
+  
+</section>
+<div class="mbar"><a class="w">שליחת הודעה בוואטסאפ</a><a class="t">חיוג</a></div>
+</body>
+</html>
