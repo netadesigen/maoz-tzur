@@ -36,7 +36,7 @@ h1 .b{font-weight:900;display:block}
 .proof{margin-top:26px;font-size:16px;opacity:.75;display:flex;gap:12px}
 .proof i{font-style:normal;color:var(--blue)}
 /* landscape */
-.land{position:absolute;inset:auto 0 0 0;height:36%;z-index:2}
+.land{position:absolute;inset:auto 0 0 0;height:45%;z-index:2}
 .land svg{width:100%;height:100%;display:block}
 .sun{position:absolute;z-index:1;border-radius:50%;background:var(--sun)}
 .pipes{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -118,21 +118,19 @@ h1 .l{color:#BFE3F5}
     <path d="M10,58 C30,50 46,64 66,58" stroke="#BFE3F5" stroke-width="2" opacity=".6"/>
   </svg>
   <div class="land">
-    <svg viewBox="0 0 1440 400" preserveAspectRatio="none">
-      <defs>
-        <clipPath id="ridge" clipPathUnits="objectBoundingBox">
-          <path d="M0,.42 C.06,.36 .1,.22 .16,.18 C.2,.15 .23,.3 .27,.34 C.31,.38 .35,.26 .4,.3 C.46,.35 .52,.5 .6,.5 C.68,.5 .74,.4 .82,.42 C.9,.44 .95,.5 1,.48 L1,1 L0,1 Z"/>
-        </clipPath>
-      </defs>
-      <g clip-path="url(#ridge)">
-        <image href="assets/pano-brand.jpg" x="0" y="-40" width="1440" height="500" preserveAspectRatio="xMidYMid slice"/>
-        <rect width="1440" height="400" fill="url(#fade)"/>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <!-- שלוש שכבות רכס בשפת הלוגו: פסגות חדות עם קצה מעוגל. כל שכבה זזה בקצב אחר (פרלקסה) -->
+      <path class="l1" fill="#1F5F80" d="M0,215 L110,160 Q150,140 185,155 L235,178 L322,100 Q345,82 368,100 L470,175 L555,150 Q575,140 595,152 L700,208 L850,190 L1000,230 L1150,214 L1300,240 L1440,226 V400 H0Z"/>
+      <path class="l2" fill="#174A63" d="M0,282 L95,240 Q115,231 135,240 L205,268 L318,205 Q340,192 362,205 L520,266 L640,243 Q660,236 680,245 L800,282 L980,262 L1120,292 L1260,270 L1440,296 V400 H0Z"/>
+      <path class="l3" fill="#0E3143" d="M0,332 C200,302 380,334 560,322 S900,300 1100,326 S1350,314 1440,320 V400 H0Z"/>
+      <g fill="none" stroke="#45A9DF" stroke-width="1.6" stroke-linecap="round" opacity=".28">
+        <path d="M40,352 C220,330 380,358 560,346 S880,328 1080,350 S1330,342 1420,346"/>
+        <path d="M0,374 C200,356 400,380 600,370 S920,352 1120,372 S1360,366 1440,368"/>
       </g>
-      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12394F" stop-opacity=".25"/><stop offset="1" stop-color="#0C2A3B" stop-opacity=".75"/></linearGradient>
     </svg>
   </div>
   <div class="copy">
-    <h1><span class="l">מיזוג אוויר</span><span class="b">לפרויקטים</span></h1>
+    <h1><span class="l">מיזוג אויר</span><span class="b">לפרויקטים</span></h1>
     <p class="sub">מערכות מיזוג לפרויקטי מגורים: הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
     <div class="ctas">
       <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a>
