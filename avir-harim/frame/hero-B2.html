@@ -116,8 +116,8 @@ h1 .l,h1 .b{display:inline}
 h1 .b{margin-inline-start:.18em}
 .sub{max-width:620px}
 .vis{position:absolute;inset:0;z-index:0;will-change:clip-path}
-.vis img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 85%;will-change:transform}
-.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,42,59,.94) 0%,rgba(12,42,59,.86) 44%,rgba(12,42,59,.35) 66%,rgba(12,42,59,0) 82%,rgba(12,42,59,.3) 100%);opacity:var(--g,1)}
+.vis img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 100%;will-change:transform}
+.vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,42,59,.96) 0%,rgba(12,42,59,.9) 50%,rgba(12,42,59,.45) 68%,rgba(12,42,59,0) 84%,rgba(12,42,59,.3) 100%);opacity:var(--g,1)}
 .next{position:absolute;inset:auto 56px 40px 56px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;opacity:0;pointer-events:none}
 .next h2{font-size:56px;font-weight:900;line-height:1;max-width:620px}
 .next span{font-size:16px;color:#BFE3F5}
@@ -135,6 +135,28 @@ h1 .b{margin-inline-start:.18em}
   .vis img{object-position:58% 70%}
   .vis::after{background:linear-gradient(180deg,rgba(12,42,59,.94) 0%,rgba(12,42,59,.86) 55%,rgba(12,42,59,.2) 80%,rgba(12,42,59,.1) 100%)}
   .next{inset:auto 18px 90px 18px;flex-direction:column;align-items:flex-start;gap:8px}.next h2{font-size:34px}
+}
+
+/* ===== סידור טקסט ===== */
+.copy{top:136px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:16px;letter-spacing:.04em;margin-bottom:22px;opacity:.95}
+.eyebrow b{display:block;width:40px;height:2px;background:#F9BC16}
+h1{line-height:.92}
+.row{margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+.info .sub{margin:0;font-size:23px;line-height:1.5;max-width:none;opacity:.92}
+.proof{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;font-size:15px;opacity:.75}
+.proof li{display:flex;align-items:center}
+.proof li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:#45A9DF;margin:0 14px}
+.row .ctas{margin:0;flex-direction:row;gap:28px;align-items:center;flex-shrink:0}
+.ctas.fade{animation-delay:.9s}.info.fade{animation-delay:.75s}
+@media (max-width:600px){
+  .copy{top:96px}
+  .eyebrow{font-size:13px;gap:10px;margin-bottom:14px}.eyebrow b{width:24px}
+  .row{flex-direction:column;align-items:stretch;gap:22px;margin-top:22px;padding-top:20px}
+  .info .sub{font-size:17px}.info .sub br{display:none}
+  .proof{font-size:13px;flex-direction:column;gap:6px;margin-top:16px}
+  .proof li::before,.proof li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:#45A9DF;margin:0;margin-inline-end:10px;display:block!important}
+  .row .ctas{flex-direction:column;align-items:stretch;gap:14px}
 }
 </style>
 </head>
@@ -156,16 +178,19 @@ h1 .b{margin-inline-start:.18em}
   
   <div class="vis"><img src="assets/hero-street-golden.jpg" alt="קווי צנרת מיזוג פרושים לאורך רחוב בשכונה חדשה"></div>
   <div class="copy">
-    <p class="eyebrow fade">ליזמים ולקבלני ביצוע · בנייה רוויה וצמודי קרקע</p>
+    <p class="eyebrow fade"><b></b>ליזמים ולקבלני ביצוע · בנייה רוויה וצמודי קרקע</p>
     <h1><span class="l"><span class="rv"><span>מיזוג אויר</span></span></span><span class="b"><span class="rv"><span>לפרויקטים</span></span></span></h1>
-    <p class="sub fade">מערכות מיזוג לפרויקטי מגורים: הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
-    <div class="ctas fade">
-      <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a>
-      <a class="link">לפרויקטים שלנו ←</a>
+    <div class="row">
+      <div class="info fade">
+        <p class="sub">מערכות מיזוג לפרויקטי מגורים: <br>הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
+        <ul class="proof"><li>אלפי מזגנים שהותקנו</li><li>מאות לקוחות מרוצים</li><li>בנימין, ירושלים והמרכז</li></ul>
+      </div>
+      <div class="ctas fade">
+        <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a>
+        <a class="link">לפרויקטים שלנו ←</a>
+      </div>
     </div>
-    <p class="proof fade"><span>אלפי מזגנים שהותקנו</span><i>·</i><span>מאות לקוחות מרוצים</span><i>·</i><span>בנימין, ירושלים והמרכז</span></p>
   </div>
-  
   <div class="next"><h2>אנחנו נכנסים לפרויקט לפני שיש קירות</h2><span>הכנות צנרת · התקנה · מסירה</span></div>
 </section>
 </div>
