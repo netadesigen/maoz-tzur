@@ -11,6 +11,9 @@ THEMES = {
  'K1': dict(bg='#07293B', head='#45A9DF', text='#FFFFFF', line='rgba(255,255,255,.18)', logo='assets/logo-header.png', burger='#FFFFFF', mbar='rgba(7,41,59,.96)', ttl='אויר הרים – פתיח כהה בגוון הלוגו'),
  'K2': dict(bg='#0B223D', head='#45A9DF', text='#FFFFFF', line='rgba(255,255,255,.18)', logo='assets/logo-header.png', burger='#FFFFFF', mbar='rgba(11,34,61,.96)', ttl='אויר הרים – פתיח כהה נוטה לנייבי'),
  'K3': dict(bg='#041A2A', head='#45A9DF', text='#FFFFFF', line='rgba(255,255,255,.18)', logo='assets/logo-header.png', burger='#FFFFFF', mbar='rgba(4,26,42,.96)', ttl='אויר הרים – פתיח כמעט שחור בגוון הלוגו'),
+ # הפלטה שרצינו למיתוג החדש (ערפל הרים / טורקיז עמוק / תכלת קרח) + הצהוב של השמש
+ 'P': dict(bg='#0E3B47', head='#3FC1D6', text='#F3F6F5', line='rgba(63,193,214,.35)', logo='assets/logo-header-dark.png', burger='#F3F6F5', mbar='rgba(14,59,71,.96)', ttl='אויר הרים – פתיח בפלטת המיתוג החדש + שמש (כהה)'),
+ 'PL': dict(bg='#F3F6F5', head='#0E3B47', text='#0E3B47', line='rgba(63,193,214,.6)', logo='assets/logo-header.png', burger='#0E3B47', mbar='rgba(243,246,245,.96)', ttl='אויר הרים – פתיח בפלטת המיתוג החדש + שמש (בהיר)'),
 }
 
 def build(k, t):
@@ -22,7 +25,7 @@ def build(k, t):
 @font-face{{font-family:Telem;src:url({F}Telem-Regular.otf);font-weight:400}}
 @font-face{{font-family:Telem;src:url({F}Telem-Bold.otf);font-weight:700}}
 @font-face{{font-family:Telem;src:url({F}Telem-Black.otf);font-weight:900}}
-:root{{--bg:{t["bg"]};--head:{t["head"]};--text:{t["text"]};--line:{t["line"]};--sun:#F9BC16;--ink:#0E2A3D}}
+:root{{--bg:{t["bg"]};--ice:#3FC1D6;--head:{t["head"]};--text:{t["text"]};--line:{t["line"]};--sun:#F9BC16;--ink:#0E2A3D}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{font-family:Telem,sans-serif;background:var(--bg);color:var(--text)}}
 .stage{{height:300vh;position:relative}}
