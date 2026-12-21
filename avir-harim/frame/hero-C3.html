@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אויר הרים – כיוון 3: שלושת השלבים</title>
+<!-- הפונט טלם נטען מקומית לצילום המסך בלבד. אין להעלות את קבצי הפונט. -->
+<style>
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Regular.otf);font-weight:400}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Bold.otf);font-weight:700}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Black.otf);font-weight:900}
+:root{--navy:#0A1934;--ink:#13254A;--sky:#BFE3F5;--blue:#45A9DF;--sun:#F9BC16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Telem,sans-serif;background:var(--navy);color:#fff}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+header{position:absolute;inset:0 0 auto 0;height:108px;display:flex;align-items:center;gap:40px;padding:0 56px;z-index:10}
+header .logo{height:76px}
+nav{display:flex;gap:32px;font-size:17px}
+nav a{color:#fff;font-weight:700;opacity:.9;white-space:nowrap}
+.h-actions{margin-inline-start:auto;display:flex;align-items:center;gap:24px}
+.phone{display:none}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--ink);font-weight:700;border-radius:999px;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+header .pill{padding:12px 22px;font-size:16px}
+.burger{display:none}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:700;color:var(--sun);white-space:nowrap}
+.eyebrow b{display:block;width:40px;height:2px;background:var(--sun)}
+.sub{font-size:24px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.ctas{display:flex;align-items:center;gap:26px}
+.ctas .pill{padding:17px 28px;font-size:19px}
+.link{font-size:18px;font-weight:700;color:#fff;border-bottom:2px solid var(--sun);padding-bottom:3px;white-space:nowrap}
+.mbar{display:none}
+@media (max-width:960px){nav,header .pill{display:none}.burger{display:block;margin-inline-start:auto;width:28px}.burger span{display:block;height:2.5px;background:#fff;border-radius:2px;margin:6px 0}}
+@media (max-width:600px){
+  header{height:68px;padding:0 18px}header .logo{height:52px}
+  .eyebrow{font-size:13.5px;gap:10px}.eyebrow b{width:24px}
+  .sub{font-size:18px}
+  .ctas{flex-direction:column;align-items:stretch;gap:14px}.ctas .pill{justify-content:center;padding:16px;font-size:18px}.link{align-self:center}
+  .hero{height:calc(100svh - 70px)}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;gap:10px;padding:10px 14px;background:rgba(10,25,52,.95);border-top:1px solid rgba(255,255,255,.12)}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:700;font-size:16px}
+  .mbar .w{background:var(--sun);color:var(--ink)}.mbar .t{flex:0 0 120px;border:1.5px solid #fff}
+}
+
+.copy{position:absolute;z-index:3;top:130px;right:56px;left:56px}
+h1{font-size:clamp(60px,10.2vw,176px);line-height:.92;white-space:nowrap}
+h1 .l{color:var(--sky);font-weight:700}h1 .b{font-weight:900;margin-inline-start:.18em}
+.eyebrow{margin-bottom:20px}
+.lower{position:absolute;z-index:3;right:56px;left:56px;bottom:0;top:400px;display:flex;gap:40px}
+.lower .info{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:28px;padding-top:26px}
+.lower .info .ctas{flex-direction:column;align-items:flex-start;gap:18px}
+.stages{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.st{position:relative;border-radius:20px;overflow:hidden;height:400px}
+.st:nth-child(2){margin-top:40px}.st:nth-child(3){margin-top:80px}
+.stages{height:480px}
+.st img{width:100%;height:100%;object-fit:cover;display:block}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,52,0) 45%,rgba(10,25,52,.85))}
+.st figcaption{position:absolute;z-index:2;right:18px;left:18px;bottom:18px;display:flex;justify-content:space-between;align-items:baseline}
+.st b{font-size:28px;font-weight:900}.st i{font-style:normal;font-size:14px;font-weight:700;color:var(--sky)}
+.st em{position:absolute;z-index:2;top:14px;right:16px;font-style:normal;font-size:13px;font-weight:700;background:rgba(10,25,52,.6);padding:5px 10px;border-radius:999px}
+@media (max-width:960px){.lower{flex-direction:column;top:330px}.lower .info{width:auto;padding:0}.lower .info .ctas{flex-direction:row}.st{height:300px}}
+@media (max-width:600px){
+  .copy{top:92px;right:18px;left:18px}h1{font-size:19vw;white-space:normal}h1 span{display:block;white-space:nowrap}h1 .b{margin:0}
+  .eyebrow{margin-bottom:12px}
+  .lower{top:330px;right:18px;left:18px;gap:20px}
+  .lower .info{gap:18px}.lower .info .ctas{flex-direction:column;align-items:stretch}
+  .stages{display:flex;gap:12px;margin:0 -18px;padding:0 18px;overflow:hidden}
+  .st{flex:0 0 46%;height:220px}.st:nth-child(2){margin-top:24px}.st:nth-child(3){margin-top:48px}
+  .st b{font-size:20px}.st i{display:none}
+}
+</style></head>
+<body><section class="hero">
+  <header>
+    <img class="logo" src="assets/logo-header-dark.png" alt="אויר הרים – מיזוג אויר">
+    <nav><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></nav>
+    <div class="h-actions">
+      <a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>שליחת הודעה בוואטסאפ</a>
+    </div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </header>
+
+
+<div class="copy"><p class="eyebrow"><b></b>ליזמים ולקבלני ביצוע</p>
+<h1><span class="l">מיזוג אויר</span> <span class="b">לפרויקטים</span></h1></div>
+<div class="lower">
+  <div class="info"><p class="sub">הכנות צנרת בשלב השלד, והתקנה בגמר.</p><div class="ctas"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a><a class="link">לפרויקטים שלנו ←</a></div></div>
+  <div class="stages"><figure class="st"><img src="assets/st-1.jpg" alt="שלד: הכנות צנרת"><em>01</em><figcaption><b>שלד</b><i>הכנות צנרת</i></figcaption></figure><figure class="st"><img src="assets/st-2.jpg" alt="בנייה: חיבורים והלחמות"><em>02</em><figcaption><b>בנייה</b><i>חיבורים והלחמות</i></figcaption></figure><figure class="st"><img src="assets/st-3.jpg" alt="גמר: התקנה ומסירה"><em>03</em><figcaption><b>גמר</b><i>התקנה ומסירה</i></figcaption></figure></div>
+</div>
+
+</section>
+<div class="mbar"><a class="w">שליחת הודעה בוואטסאפ</a><a class="t">חיוג</a></div>
+</body></html>
