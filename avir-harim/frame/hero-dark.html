@@ -92,6 +92,13 @@ h1 .l{color:#BFE3F5}
 .sun .ring{position:absolute;inset:-30%;width:160%;height:160%;overflow:visible}
 .air{position:absolute;z-index:1;width:170px;left:70px;top:230px;opacity:.85}
 @media (max-width:600px){.air{width:96px;left:auto;right:36px;top:auto;bottom:29%}}
+.eyebrow{font-size:17px;font-weight:700;letter-spacing:.02em;color:#F9BC16;margin-bottom:10px}
+@media (max-width:600px){.eyebrow{font-size:14px;margin-bottom:6px}}
+.build,.crane{transform-box:view-box}
+@media (max-width:600px){
+  .crane{display:none}
+  .build{transform-origin:300px 250px;transform:scale(.5)}
+}
 </style>
 </head>
 <body>
@@ -112,15 +119,38 @@ h1 .l{color:#BFE3F5}
       <path d="M48.0,-107.8 A118,118 0 0 1 93.0,-72.6" stroke="#45A9DF" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>
     </svg></div>
 
-  <svg class="air" viewBox="0 0 160 70" aria-hidden="true" fill="none" stroke-linecap="round">
-    <path d="M4,14 C30,4 52,24 78,14 S120,6 140,14" stroke="#BFE3F5" stroke-width="2"/>
-    <path d="M24,36 C50,26 72,46 98,36 S140,28 156,36" stroke="#45A9DF" stroke-width="2"/>
-    <path d="M10,58 C30,50 46,64 66,58" stroke="#BFE3F5" stroke-width="2" opacity=".6"/>
-  </svg>
   <div class="land">
-    <svg viewBox="0 0 1440 400" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="xMinYMax slice" aria-hidden="true" style="overflow:visible">
       <!-- שלוש שכבות רכס בשפת הלוגו: פסגות חדות עם קצה מעוגל. כל שכבה זזה בקצב אחר (פרלקסה) -->
       <path class="l1" fill="#1F5F80" d="M0,215 L110,160 Q150,140 185,155 L235,178 L322,100 Q345,82 368,100 L470,175 L555,150 Q575,140 595,152 L700,208 L850,190 L1000,230 L1150,214 L1300,240 L1440,226 V400 H0Z"/>
+      <g class="build">
+      <rect x="200" y="-122" width="9" height="372" fill="#0B2534"/>
+      <rect x="270" y="-148" width="9" height="398" fill="#0B2534"/>
+      <rect x="340" y="-122" width="9" height="372" fill="#0B2534"/>
+      <rect x="410" y="-148" width="9" height="398" fill="#0B2534"/>
+      <rect x="186" y="242" width="262" height="9" rx="2" fill="#0B2534"/>
+      <rect x="186" y="180" width="262" height="9" rx="2" fill="#0B2534"/>
+      <rect x="186" y="118" width="262" height="9" rx="2" fill="#0B2534"/>
+      <rect x="186" y="56" width="262" height="9" rx="2" fill="#0B2534"/>
+      <rect x="186" y="-6" width="262" height="9" rx="2" fill="#0B2534"/>
+      <rect x="186" y="-68" width="262" height="9" rx="2" fill="#0B2534"/>
+      <path d="M202,-122 v-30 M207,-122 v-22" stroke="#0B2534" stroke-width="2"/>
+      <path d="M272,-122 v-30 M277,-122 v-22" stroke="#0B2534" stroke-width="2"/>
+      <path d="M342,-122 v-30 M347,-122 v-22" stroke="#0B2534" stroke-width="2"/>
+      <path d="M412,-122 v-30 M417,-122 v-22" stroke="#0B2534" stroke-width="2"/>
+      <g><rect x="214" y="160" width="30" height="20" rx="3" fill="#E8F4FB"/><circle cx="225" cy="170" r="6.5" fill="none" stroke="#45A9DF" stroke-width="2"/></g>
+      <g><rect x="354" y="160" width="30" height="20" rx="3" fill="#E8F4FB"/><circle cx="365" cy="170" r="6.5" fill="none" stroke="#45A9DF" stroke-width="2"/></g>
+      <g><rect x="284" y="98" width="30" height="20" rx="3" fill="#E8F4FB"/><circle cx="295" cy="108" r="6.5" fill="none" stroke="#45A9DF" stroke-width="2"/></g>
+      <g><rect x="214" y="36" width="30" height="20" rx="3" fill="#E8F4FB"/><circle cx="225" cy="46" r="6.5" fill="none" stroke="#45A9DF" stroke-width="2"/></g>
+      <g><rect x="354" y="36" width="30" height="20" rx="3" fill="#E8F4FB"/><circle cx="365" cy="46" r="6.5" fill="none" stroke="#45A9DF" stroke-width="2"/></g>
+      </g>
+      <g class="crane" fill="none" stroke="#E8F4FB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M500,250 V-215 M514,250 V-215"/>
+      <path d="M500,250 L514,224 L500,198 L514,172 L500,146 L514,120 L500,94 L514,68 L500,42 L514,16 L500,-10 L514,-36 L500,-62 L514,-88 L500,-114 L514,-140 L500,-166 L514,-192" stroke-width="1.2" opacity=".7"/>
+      <path d="M507,-249 L170,-215 M507,-249 L580,-215 M170,-215 H580"/>
+      <rect x="552" y="-215" width="26" height="16" fill="#E8F4FB" stroke="none"/>
+      <path d="M320,-215 V-95" stroke-width="1.2"/><rect x="302" y="-95" width="36" height="14" rx="2" fill="#E8F4FB" stroke="none"/>
+      </g>
       <path class="l2" fill="#174A63" d="M0,282 L95,240 Q115,231 135,240 L205,268 L318,205 Q340,192 362,205 L520,266 L640,243 Q660,236 680,245 L800,282 L980,262 L1120,292 L1260,270 L1440,296 V400 H0Z"/>
       <path class="l3" fill="#0E3143" d="M0,332 C200,302 380,334 560,322 S900,300 1100,326 S1350,314 1440,320 V400 H0Z"/>
       <g fill="none" stroke="#45A9DF" stroke-width="1.6" stroke-linecap="round" opacity=".28">
@@ -130,6 +160,7 @@ h1 .l{color:#BFE3F5}
     </svg>
   </div>
   <div class="copy">
+    <p class="eyebrow">ליזמים ולקבלני ביצוע · בנייה רוויה וצמודי קרקע</p>
     <h1><span class="l">מיזוג אויר</span><span class="b">לפרויקטים</span></h1>
     <p class="sub">מערכות מיזוג לפרויקטי מגורים: הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
     <div class="ctas">
