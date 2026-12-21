@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אויר הרים – מפת אתר</title>
+<meta name="claude:search" content="מפת אתר לאתר תדמית של קבלן מיזוג אוויר: דף בית, פרויקטים עם עמוד לכל פרויקט, שירותים, וילות ובתים גדולים, אודות וצור קשר, וכל העמודים מובילים לוואטסאפ. תרשים עץ עם המסלול של יזם והמסלול של בעל וילה, ורשימת האזורים בדף הבית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F9FC;--ink:#12394F;--blue:#45A9DF;--sun:#F9BC16;--mute:#12394Fb3;--line:#12394F22}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+header.band{background:var(--ink);color:#fff}
+h1{margin:0;font-size:clamp(32px,5vw,48px);font-weight:900;line-height:1.05}
+header p{margin:.6em 0 0;max-width:70ch;color:#cfe3ef}
+figure{margin:0;background:#fff;border-radius:18px;border:1px solid var(--line);padding:clamp(12px,2vw,24px)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:900;margin:44px 0 14px;line-height:1.1}
+.regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.r{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.r b{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-weight:900}
+.r.hero{border:2px solid var(--blue)}
+.r strong{display:block;font-weight:700}
+.r span{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps div{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps div.now{border:2px solid var(--sun)}
+.steps b{display:block}
+</style>
+</head>
+<body>
+<header class="band"><div class="w">
+<h1>אויר הרים: מפת אתר</h1>
+<p>שישה עמודים, ועמוד קצר לכל פרויקט. כל עמוד מסתיים באותה פעולה: שליחת תוכניות בוואטסאפ. הקו הרציף הוא המסלול של יזם, והקו המקווקו הוא המסלול של בעל וילה.</p>
+</div></header>
+
+<main class="band"><div class="w">
+<figure>
+<svg viewBox="0 0 1200 760" role="img" aria-label="מפת אתר: דף הבית מוביל לחמישה עמודים ולעמודי פרויקט, וכל העמודים מובילים לוואטסאפ">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#12394F"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="#45A9DF"/></marker>
+</defs>
+<g font-family="Rubik, Arial, sans-serif" text-anchor="middle" fill="#12394F">
+<!-- global header -->
+<rect x="20" y="16" width="1160" height="40" rx="10" fill="#12394F"/>
+<text x="600" y="42" font-size="15" fill="#fff">Header דביק בכל עמוד: לוגו · פרויקטים · שירותים · וילות ובתים גדולים · אודות · צור קשר · כפתור וואטסאפ</text>
+
+<!-- home -->
+<rect x="470" y="92" width="260" height="78" rx="14" fill="#45A9DF"/>
+<text x="600" y="126" font-size="22" font-weight="900">דף הבית</text>
+<text x="600" y="152" font-size="13">"לובי": טעימה מכל עמוד</text>
+
+<!-- edges home -> pages -->
+<g stroke="#12394F" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M600 170 V205 H1060 V250"/><path d="M600 205 H830 V250"/><path d="M600 205 V250"/><path d="M600 205 H370 V250"/><path d="M600 205 H140 V250"/>
+</g>
+
+<!-- pages row (RTL order: projects on the right) -->
+<g>
+<rect x="970" y="252" width="180" height="76" rx="12" fill="#fff" stroke="#12394F" stroke-width="2"/>
+<text x="1060" y="284" font-size="18" font-weight="700">פרויקטים</text><text x="1060" y="308" font-size="12" fill="#12394Fb3">גלריה + עמוד לכל פרויקט</text>
+<rect x="740" y="252" width="180" height="76" rx="12" fill="#fff" stroke="#12394F" stroke-width="2"/>
+<text x="830" y="284" font-size="18" font-weight="700">שירותים</text><text x="830" y="308" font-size="12" fill="#12394Fb3">4 אזורים בעמוד אחד</text>
+<rect x="510" y="252" width="180" height="76" rx="12" fill="#E3F2FB" stroke="#45A9DF" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="600" y="284" font-size="18" font-weight="700">וילות ובתים גדולים</text><text x="600" y="308" font-size="12" fill="#12394Fb3">הקהל המשני</text>
+<rect x="280" y="252" width="180" height="76" rx="12" fill="#fff" stroke="#12394F" stroke-width="2"/>
+<text x="370" y="284" font-size="18" font-weight="700">אודות</text><text x="370" y="308" font-size="12" fill="#12394Fb3">הסיפור, ישעי, הסמכות</text>
+<rect x="50" y="252" width="180" height="76" rx="12" fill="#fff" stroke="#12394F" stroke-width="2"/>
+<text x="140" y="284" font-size="18" font-weight="700">צור קשר</text><text x="140" y="308" font-size="12" fill="#12394Fb3">וואטסאפ, טלפון, מייל</text>
+</g>
+
+<!-- project subpages -->
+<g stroke="#12394F" stroke-width="1.4" fill="none">
+<path d="M1060 328 V356 H1110 V368"/><path d="M1060 356 H950 V368"/>
+</g>
+<g font-size="13">
+<rect x="1040" y="370" width="140" height="40" rx="9" fill="#fff" stroke="#12394F" stroke-opacity=".5"/><text x="1110" y="395">הטרסה, עלי</text>
+<rect x="880" y="370" width="140" height="40" rx="9" fill="#fff" stroke="#12394F" stroke-opacity=".5"/><text x="950" y="395">ברוכין</text>
+<rect x="1040" y="420" width="140" height="40" rx="9" fill="#fff" stroke="#12394F" stroke-opacity=".5"/><text x="1110" y="445">מגדלים</text>
+<rect x="880" y="420" width="140" height="40" rx="9" fill="#fff" stroke="#12394F" stroke-opacity=".5"/><text x="950" y="445">בניין בירושלים</text>
+</g>
+<text x="1030" y="482" font-size="12" fill="#12394Fb3">עמודי פרויקט</text>
+
+<!-- primary path (developer) -->
+<g stroke="#45A9DF" stroke-width="4" fill="none" marker-end="url(#ab)">
+<path d="M1110 460 V560 Q1110 600 1070 600 H734"/>
+</g>
+<text x="1000" y="590" font-size="13" fill="#2a86bb" font-weight="700">יזם: בית ← פרויקטים ← פרויקט ← וואטסאפ</text>
+
+<!-- secondary path (villa) -->
+<g stroke="#45A9DF" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#ab)">
+<path d="M600 328 V566"/>
+</g>
+<text x="612" y="470" font-size="13" fill="#2a86bb" font-weight="700" text-anchor="end">בעל וילה: בית ← וילות ← וואטסאפ</text>
+
+<!-- other pages to whatsapp -->
+<g stroke="#12394F" stroke-width="1.4" fill="none" stroke-dasharray="3 5" marker-end="url(#a)">
+<path d="M830 328 V560 Q830 590 800 595 H732"/><path d="M370 328 V560 Q370 590 400 595 H468"/><path d="M140 328 V580 Q140 620 180 620 H468"/>
+</g>
+
+<!-- whatsapp -->
+<rect x="470" y="570" width="260" height="78" rx="39" fill="#F9BC16"/>
+<text x="600" y="603" font-size="20" font-weight="900">שליחת תוכניות בוואטסאפ</text>
+<text x="600" y="628" font-size="13">הפעולה היחידה · כפתור צף בכל עמוד</text>
+
+<!-- footer -->
+<rect x="20" y="690" width="1160" height="50" rx="10" fill="#12394F"/>
+<text x="600" y="720" font-size="15" fill="#fff">Footer בכל עמוד: כל דרכי הקשר · אזורי שירות · ניווט מורחב · CTA וואטסאפ</text>
+</g>
+</svg>
+<figcaption>כל העמודים מובילים לוואטסאפ. ליזם, ההוכחה היא עמוד הפרויקט. לבעל וילה יש עמוד נפרד, כדי שהשאלות שלו לא יבלבלו את היזם.</figcaption>
+</figure>
+
+<h2>דף הבית: 13 אזורים לפי הסדר</h2>
+<p class="note">הסדר נקבע ב"שיטת השיחה": כך ישעי היה מספר על העסק ליזם שפגש באתר בנייה. הפירוט המלא, כולל הנוסחים, נמצא ב-04-אפיון-אתר.md.</p>
+<div class="regions" id="rg"></div>
+
+<h2>איפה אנחנו בשיטה</h2>
+<div class="steps">
+<div><b>✓ שאלון 8 השאלות</b>מטרה, קהל, בידול</div>
+<div class="now"><b>מפת אתר</b>הדף הזה</div>
+<div><b>✓ אזורים ואלמנטים</b>באפיון</div>
+<div><b>השראות</b>עד 20, ושואלים "למה אהבתי"</div>
+<div><b>2–3 שרטוטים אפורים</b>מבנים שונים לדף הבית</div>
+<div><b>דף הבית מעוצב</b>דסקטופ קודם, ואז מובייל</div>
+</div>
+</div></main>
+
+<script>
+{
+const R=[['Header','לוגו, תפריט, CTA'],['מסך פתיחה','כותרת, משנה, וואטסאפ, צילום'],['מספרים','6 שנים · 100+ · 3 פרויקטים ברצף'],['עובדים איתנו','פס לוגואים של לקוחות'],['מה אנחנו עושים','4 שירותים'],['פרויקט מוביל','הטרסה, עלי, ועוד 3'],['איך עובדים איתנו','5 שלבים'],['למה אויר הרים','3 סיבות'],['דלת לווילות','רצועה וכפתור'],['מה אומרים עלינו','3 המלצות'],['מי אנחנו','ישעי והסיפור'],['CTA סוגר','שלחו לנו תוכניות'],['Footer','כל דרכי הקשר']];
+document.getElementById('rg').innerHTML=R.map(([t,d],i)=>`<div class="r${i==1?' hero':''}"><b>${i+1}</b><div><strong>${t}</strong><span>${d}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>
