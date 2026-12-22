@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אויר הרים – פתיח: רכס הלוגו בנוי מצילומי העבודה</title>
+<!-- הפונט טלם נטען מקומית לצילום המסך בלבד. אין להעלות את קבצי הפונט. -->
+<!--
+  ההשראה מחברות הבנייה (לא מחברות מיזוג):
+  אשטרום חותכים את הצילומים בצורה שנגזרת מהמשולש של הלוגו שלהם, ודניה חותכים את הצילומים בעקומות מהאות א׳ שלהם.
+  אצלנו: הצילומים של העבודה (שלד, בנייה, גמר) נחתכים בצורת ההרים של הלוגו, ומאחוריהם השמש והקשת של הלוגו.
+  כך הלוגו בנוי מהעבודה עצמה. רקע בהיר ושקט ומילה אחת מודגשת בכותרת, כמו אצל חברות הבנייה. המתחרים במיזוג כולם כהים.
+-->
+<style>
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Regular.otf);font-weight:400}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Bold.otf);font-weight:700}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Black.otf);font-weight:900}
+:root{--paper:#F5F8FA;--ink:#0B2233;--sky:#45A9DF;--skyT:#1F78AE;--sun:#F9BC16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Telem,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;height:100svh;min-height:700px;overflow:hidden}
+header{position:absolute;inset:0 0 auto 0;height:104px;display:flex;align-items:center;gap:40px;padding:0 56px;z-index:5}
+header .logo{height:72px}
+nav{display:flex;gap:6px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 1px 0 rgba(11,34,51,.06)}
+nav a{font-size:17px;font-weight:700;white-space:nowrap;padding:9px 18px;border-radius:999px}
+nav a:first-child{background:var(--paper)}
+.h-actions{margin-inline-start:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;white-space:nowrap;background:var(--sun);color:var(--ink)}
+.pill svg{width:20px;height:20px}
+header .pill{padding:12px 22px;font-size:16px}
+.top{position:absolute;z-index:4;right:56px;left:56px;top:150px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.eyebrow{font-size:17px;font-weight:700;color:var(--skyT);white-space:nowrap;margin-bottom:14px}
+h1{font-size:clamp(56px,6.3vw,100px);font-weight:900;line-height:.98;white-space:nowrap}
+h1 em{font-style:normal;color:var(--skyT);position:relative}
+h1 em::after{content:"";position:absolute;right:0;left:0;bottom:.02em;height:.08em;background:var(--sun);border-radius:4px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:20px;max-width:520px;text-align:left;padding-bottom:10px}
+.side p{font-size:22px;font-weight:700;line-height:1.45;text-align:right;align-self:stretch;text-wrap:pretty}
+.side .pill{padding:17px 28px;font-size:19px}
+.side .link{font-size:18px;font-weight:700;border-bottom:2px solid var(--sky);padding-bottom:3px;white-space:nowrap}
+.cta{display:flex;align-items:center;gap:24px;flex-shrink:0}
+.side{flex-shrink:0}
+/* הרכס מהלוגו, בנוי משלושה צילומים */
+.range{position:absolute;z-index:2;right:0;left:0;bottom:0;height:62%}
+.range svg{width:100%;height:100%;display:block;overflow:visible}
+.lbl{font-family:Telem;font-weight:900;fill:#fff;font-size:30px}
+.lbl2{font-family:Telem;font-weight:700;fill:#fff;font-size:16px;opacity:.9}
+.burger{display:none}.mbar{display:none}
+@media (max-width:1100px){.range{height:46%}.top{flex-direction:column;align-items:flex-start}.side{align-items:flex-start;text-align:right;max-width:none}}
+@media (max-width:960px){nav,header .pill{display:none}.burger{display:block;margin-inline-start:auto;width:28px}.burger span{display:block;height:2.5px;background:var(--ink);border-radius:2px;margin:6px 0}}
+@media (max-width:600px){
+  header{height:72px;padding:0 18px}header .logo{height:52px}
+  .top{right:18px;left:18px;top:96px;gap:16px}
+  h1{font-size:13.2vw;white-space:normal}h1 span{display:block;white-space:nowrap}
+  .eyebrow{font-size:14px;margin-bottom:8px}
+  .side{gap:14px;align-items:stretch}.side p{font-size:18px}.cta{flex-direction:column;align-items:stretch;gap:12px}.side .pill{justify-content:center;padding:15px;font-size:18px}.side .link{align-self:center}.cta{width:100%}
+  .range{height:40%}
+  .lbl{font-size:44px}.lbl2{display:none}
+  .hero{height:calc(100svh - 70px)}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;gap:10px;padding:10px 14px;background:rgba(245,248,250,.96);border-top:1px solid #dbe6ee}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:700;font-size:16px}
+  .mbar .w{background:var(--sun)}.mbar .t{flex:0 0 120px;border:1.5px solid var(--ink)}
+}
+
+/* כניסה: הפסגות עולות אחת אחרי השנייה, השמש זורחת מאחורי האמצעית, הקשת נמתחת */
+.pk{transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards;transform-box:view-box}
+.k2{animation-delay:.15s}.k1{animation-delay:.3s}.k3{animation-delay:.42s}
+.sunc{transform:translateY(160px);opacity:0;animation:sunup 1.4s cubic-bezier(.2,.8,.2,1) .7s forwards;transform-box:view-box}
+.arc{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease-out 1.1s forwards}
+.lbl,.lbl2{opacity:0;animation:fade .6s ease-out 1.4s forwards}
+.top{opacity:0;transform:translateY(16px);animation:fadeup .8s ease-out .1s forwards}
+@keyframes rise{to{transform:none}}@keyframes sunup{to{transform:none;opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}@keyframes fadeup{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pk,.sunc,.arc,.lbl,.lbl2,.top{animation:none;transform:none;opacity:1;stroke-dashoffset:0}}
+</style></head>
+<body>
+<section class="hero">
+  <header>
+    <img class="logo" src="assets/logo-header.png" alt="אויר הרים – מיזוג אויר">
+    <nav><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></nav>
+    <div class="h-actions"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a></div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </header>
+  <div class="top">
+    <div><p class="eyebrow">ליזמים ולקבלני ביצוע</p><h1><span>מיזוג אויר</span> <span><em>לפרויקטים</em></span></h1></div>
+    <div class="side"><p>הכנות צנרת בשלב השלד, והתקנה בגמר.</p>
+      <div class="cta"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>שליחת הודעה בוואטסאפ</a><a class="link">לפרויקטים שלנו ←</a></div></div>
+  </div>
+  <div class="range">
+    <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <!-- שלוש פסגות כמו בלוגו: האמצעית הכי גבוהה. קצוות הפסגות מעט מעוגלים -->
+        <clipPath id="p1"><path d="M1440,560 L1440,250 L1300,170 Q1270,152 1240,170 L1004,330 L956,560Z"/></clipPath>
+        <clipPath id="p2"><path d="M976,560 L1026,318 L752,58 Q720,30 688,58 L414,318 L464,560Z"/></clipPath>
+        <clipPath id="p3"><path d="M484,560 L436,330 L200,170 Q170,152 140,170 L0,250 L0,560Z"/></clipPath>
+        <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0B2233" stop-opacity="0"/><stop offset="1" stop-color="#0B2233" stop-opacity=".6"/></linearGradient>
+      </defs>
+      <!-- השמש והקשת של הלוגו, מאחורי הפסגה האמצעית -->
+      <circle class="sunc" cx="560" cy="120" r="118" fill="#F9BC16"/>
+      <path d="M380,330 A340,340 0 0 1 1060,330" fill="none" stroke="#45A9DF" stroke-width="3" stroke-linecap="round" transform="translate(0,-14)" class="arc" pathLength="1"/>
+      <path d="M800,-18 A340,340 0 0 1 960,60" fill="none" stroke="#45A9DF" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <g class="pk k1" clip-path="url(#p1)"><image href="assets/m-1.jpg" x="940" y="100" width="520" height="676" preserveAspectRatio="xMidYMid slice"/><rect x="940" y="100" width="520" height="460" fill="url(#fd)"/></g>
+      <g class="pk k2" clip-path="url(#p2)"><image href="assets/m-2.jpg" x="400" y="20" width="640" height="832" preserveAspectRatio="xMidYMid slice"/><rect x="400" y="20" width="640" height="540" fill="url(#fd)"/></g>
+      <g class="pk k3" clip-path="url(#p3)"><image href="assets/m-3.jpg" x="-20" y="100" width="520" height="676" preserveAspectRatio="xMidYMid slice"/><rect x="-20" y="100" width="520" height="460" fill="url(#fd)"/></g>
+      <g direction="rtl">
+        <text class="lbl" x="1384" y="520" text-anchor="start">שלד</text><text class="lbl2" x="1384" y="545" text-anchor="start">01 · הכנות צנרת</text>
+        <text class="lbl" x="772" y="520" text-anchor="middle">בנייה</text><text class="lbl2" x="772" y="545" text-anchor="middle">02 · חיבורים והלחמות</text>
+        <text class="lbl" x="56" y="520" text-anchor="end">גמר</text><text class="lbl2" x="56" y="545" text-anchor="end">03 · התקנה ומסירה</text>
+      </g>
+    </svg>
+  </div>
+</section>
+<div class="mbar"><a class="w">שליחת הודעה בוואטסאפ</a><a class="t">חיוג</a></div>
+</body></html>
