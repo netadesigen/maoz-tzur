@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אויר הרים – פתיח: שם העסק בלוקי, חותמת מסתובבת</title>
+<!-- הפונט טלם נטען מקומית לצילום המסך בלבד. אין להעלות את קבצי הפונט. -->
+<!--
+  קומפוזיציה במרכז, בשכבות. בלי חלוקה של טקסט מימין וצילום משמאל.
+  1. זרמי אויר: קווים דקים של אויר קר שזורמים על המסך ונדחפים מהעכבר
+  2. קולאז' צף: חמישה צילומים מהעבודה בעומקים שונים, שזזים עם העכבר וצפים לאט
+  3. הצילום בתוך המילה "לפרויקטים", ובגלילה הוא נפתח למסך מלא
+  4. מדחום: מ־34° ל־23°. הצילומים "מתקררים" מזהב לכחול בזמן הגלילה
+-->
+<style>
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Regular.otf);font-weight:400}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Bold.otf);font-weight:700}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Black.otf);font-weight:900}
+:root{--dark:#041A2A;--sky:#45A9DF;--sun:#F9BC16;--ink:#0B2233}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Telem,sans-serif;background:var(--dark);color:#fff}
+a{color:inherit;text-decoration:none}
+.stage{height:280vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;min-height:700px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#0B3652 0%,var(--dark) 70%)}
+.photo{position:absolute;inset:0;z-index:0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;transform:scale(1.6);transform-origin:50% 100%}
+.knock{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+#air{position:absolute;inset:0;z-index:2;pointer-events:none}
+header{position:absolute;inset:0 0 auto 0;height:104px;display:flex;align-items:center;gap:40px;padding:0 56px;z-index:9}
+header .logo{height:72px}
+nav{display:flex;gap:32px}nav a{font-size:18px;font-weight:700;opacity:.9;white-space:nowrap}
+.h-actions{margin-inline-start:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;white-space:nowrap;background:var(--sun);color:var(--ink)}
+.pill svg{width:20px;height:20px}
+header .pill{padding:12px 22px;font-size:16px}
+.ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ui a,.ui .card{pointer-events:auto}
+.chip{position:absolute;top:150px;left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(69,169,223,.45);border-radius:999px;font-size:16px;font-weight:700;color:#cfe6f5;white-space:nowrap;background:rgba(4,26,42,.5);backdrop-filter:blur(6px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(249,188,22,.2)}
+.l1{position:absolute;top:168px;left:0;right:0;text-align:center;font-size:clamp(34px,3.6vw,56px);font-weight:900;line-height:1.1;white-space:nowrap}
+.l1 em{font-style:normal;color:var(--sun)}
+/* תכשיטים */
+#jw{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%;overflow:visible}
+.tag{position:absolute;z-index:6;font-size:13px;font-weight:700;letter-spacing:.04em;color:#9fc3d9;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.tag i{display:block;width:28px;height:1px;background:rgba(159,195,217,.6)}
+.t1{right:56px;top:50%}.t2{left:56px;top:50%}
+.scrollcue{position:absolute;z-index:6;right:56px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#9fc3d9;writing-mode:vertical-rl}
+.scrollcue::after{content:"";width:1px;height:46px;background:linear-gradient(180deg,#9fc3d9,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bottom{position:absolute;left:50%;translate:-50% 0;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.sub{font-size:23px;font-weight:700;color:#e3f0f8;white-space:nowrap}
+.sub b{color:#fff;font-weight:900}
+.ctas{display:flex;align-items:center;gap:24px}
+.ctas .pill{padding:18px 30px;font-size:19px}
+.link{font-size:18px;font-weight:700;border-bottom:2px solid var(--sky);padding-bottom:3px;white-space:nowrap}
+/* קולאז' צף */
+.card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);will-change:transform;transition:box-shadow .3s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(calc(var(--warm,1)*.25)) saturate(calc(1 + var(--warm,1)*.15)) hue-rotate(calc((1 - var(--warm,1))*-12deg))}
+.card::after{content:"";position:absolute;inset:0;background:#45A9DF;mix-blend-mode:color;opacity:calc((1 - var(--warm,1))*.45)}
+.card span{position:absolute;z-index:2;bottom:10px;right:10px;background:rgba(4,26,42,.8);font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.card span b{color:var(--sun)}
+.card:hover{box-shadow:0 40px 80px -20px rgba(69,169,223,.5)}
+.c1{width:230px;height:290px;top:120px;left:4%}
+.c2{width:260px;height:180px;top:132px;right:5%}
+.c3{width:200px;height:250px;top:470px;left:9%}
+.c4{width:240px;height:170px;top:500px;right:8%}
+.c5{width:170px;height:120px;top:340px;right:2%}
+/* מדחום */
+.cap{position:absolute;z-index:7;right:56px;left:56px;bottom:64px;opacity:0;text-align:center}
+.cap h2{font-size:64px;font-weight:900;line-height:1}
+.cap p{margin-top:12px;font-size:20px;font-weight:700}
+.burger{display:none}.mbar{display:none}
+@media (max-width:960px){nav,header .pill{display:none}.burger{display:block;margin-inline-start:auto;width:28px}.burger span{display:block;height:2.5px;background:#fff;border-radius:2px;margin:6px 0}.c5,.c3{display:none}}
+@media (max-width:600px){
+  header{height:72px;padding:0 18px}header .logo{height:52px}
+  .chip{top:92px;font-size:13px;padding:6px 12px}
+  .l1{top:100px;font-size:8.6vw}
+  .tag,.scrollcue{display:none}
+  .ctas .pill{display:none}
+  .stamp{display:none}
+  .bottom{left:18px;right:18px;translate:none;bottom:22px;gap:14px}
+  .sub{font-size:16px;white-space:normal}
+  .ctas{flex-direction:column;align-items:stretch;width:100%;gap:12px}.ctas .pill{justify-content:center;padding:15px;font-size:18px}
+  .link{align-self:center}
+    .cap{right:18px;left:18px;bottom:96px}.cap h2{font-size:34px}
+  .hero{height:calc(100svh - 70px)}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;gap:10px;padding:10px 14px;background:rgba(4,26,42,.95);border-top:1px solid rgba(255,255,255,.12)}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:700;font-size:16px}
+  .mbar .w{background:var(--sun);color:var(--ink)}.mbar .t{flex:0 0 120px;border:1.5px solid #fff}
+}
+/* כניסה */
+.card{opacity:0;animation:pop .9s cubic-bezier(.2,.9,.2,1.15) forwards}
+.c2{animation-delay:.5s}.c1{animation-delay:.62s}.c4{animation-delay:.74s}.c3{animation-delay:.86s}.c5{animation-delay:.98s}
+.l1,.bottom,.stamp{opacity:0;animation:fu .8s ease-out forwards}
+.l1{animation-delay:.25s}.bottom{animation-delay:1.1s}.stamp{animation-delay:1.4s}
+.photo{opacity:0;animation:fi 1.2s ease-out .4s forwards}
+.tag,.scrollcue{opacity:0;animation:fi .8s ease-out 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes fu{from{opacity:0;margin-top:18px}to{opacity:1;margin-top:0}}
+@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.l1,.bottom,.stamp,.knock,.photo,.stamp svg{animation:none;opacity:1}}
+.stamp{position:absolute;z-index:6;left:48px;bottom:40px;width:150px;height:150px;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp text{font-family:Telem;font-weight:700;font-size:17px;fill:#cfe6f5;letter-spacing:.06em}
+.stamp .sun{width:46px;height:46px;border-radius:50%;background:var(--sun);box-shadow:0 0 30px 6px rgba(249,188,22,.25)}
+.stamp .mt{position:absolute;width:64px;height:34px;bottom:46px;background:#45A9DF;clip-path:polygon(0 100%,30% 30%,42% 52%,60% 0,100% 100%);opacity:.95}
+@keyframes spin{to{transform:rotate(-360deg)}}
+</style></head>
+<body>
+<div class="stage">
+<section class="hero">
+  <div class="photo"><img src="assets/hero-street-golden.jpg" alt="קווי צנרת מיזוג פרושים לאורך רחוב בשכונה חדשה"></div>
+  <svg class="knock" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse"><rect id="mr" fill="#fff"/><g id="tg"><text id="tw" fill="#000" stroke="#000" stroke-linejoin="round" font-family="Telem" font-weight="900" text-anchor="middle" letter-spacing="-0.02em">אויר הרים</text></g></mask>
+    <radialGradient id="bgg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0B3652"/><stop offset=".7" stop-color="#041A2A"/></radialGradient></defs>
+    <rect id="bgr" fill="url(#bgg)" mask="url(#m)"/><text id="two" fill="none" stroke="none" font-family="Telem" font-weight="900" text-anchor="middle"></text></svg>
+  <canvas id="air"></canvas>
+  
+  <span class="scrollcue">גללו לפרויקטים</span>
+  <header>
+    <img class="logo" src="assets/logo-header-dark.png" alt="אויר הרים – מיזוג אויר">
+    <nav><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></nav>
+    <div class="h-actions"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a></div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </header>
+  <div class="ui">
+    <h1 class="l1">מיזוג אויר <em>לפרויקטים</em></h1>
+    <div class="bottom"><p class="sub">הכנות צנרת בשלב השלד, והתקנה בגמר. <b>בסטנדרט עבודה גבוה.</b></p>
+      <div class="ctas"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a><a class="link">לפרויקטים שלנו ←</a></div></div>
+  </div>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <text direction="ltr" unicode-bidi="bidi-override" style="direction:ltr;unicode-bidi:bidi-override"><textPath href="#circ" startOffset="0" textLength="460" lengthAdjust="spacing">· םירה ריוא · הנקתה · תרנצ תונכה · ריוא גוזימ</textPath></text></svg>
+    <span class="sun"></span><span class="mt"></span></div>
+  <div class="cap"><h2>אנחנו נכנסים לפרויקט לפני שיש קירות</h2><p>הכנות צנרת · התקנה · מסירה</p></div>
+</section>
+</div>
+<section style="height:60vh;background:var(--dark)"></section>
+<div class="mbar"><a class="w"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;margin-inline-end:8px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a><a class="t">חיוג</a></div>
+<script>
+const hero=document.querySelector('.hero'),st=document.querySelector('.stage'),tw=document.getElementById('tw'),tg=document.getElementById('tg'),
+ ui=document.querySelector('.ui'),cap=document.querySelector('.cap'),img=document.querySelector('.photo img'),
+ stamp=document.querySelector('.stamp');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let O={x:0,y:0},M={x:0,y:0},T=0,P=0,intro=34;
+function layout(){
+  const W=hero.clientWidth,H=hero.clientHeight,mob=W<=600,pad=mob?18:56;
+  for(const id of ['mr','bgr']){const r=document.getElementById(id);r.setAttribute('width',W);r.setAttribute('height',H);}
+  const lines=mob?['אויר','הרים']:['אויר הרים'],two=document.getElementById('two');
+  const setLines=(el,fs,x,y0,lh)=>{el.textContent='';lines.forEach((t,i)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',x);ts.setAttribute('y',y0+i*lh);ts.textContent=t;el.appendChild(ts);});el.setAttribute('font-size',fs);};
+  setLines(tw,100,W/2,0,0);let wmax=0;for(const ts of tw.children)wmax=Math.max(wmax,ts.getComputedTextLength());
+  const fs=Math.min(100*(W-2*pad-(mob?10:20))/wmax,H*(mob?.24:.42)),lh=fs*.9;
+  const l1=document.querySelector('.l1'),top=l1.offsetTop+l1.offsetHeight+(mob?18:40),base=top+fs*.74,last=base+(lines.length-1)*lh;
+  setLines(tw,fs,W/2,base,lh);setLines(two,fs,W/2,base,lh);tw.setAttribute('stroke-width',fs*.045);
+  if(mob){document.querySelector('.bottom').style.top=(last+34)+'px';document.querySelector('.bottom').style.bottom='auto';}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.font=`900 ${fs}px Telem`;x.textAlign='center';x.lineWidth=fs*.045;x.lineJoin='round';lines.forEach((t,i)=>{x.fillText(t,W/2,base+i*lh);x.strokeText(t,W/2,base+i*lh);});
+  const d=x.getImageData(0,0,W,H).data,inside=(px,py)=>px>=0&&py>=0&&px<W&&py<H&&d[(Math.round(py)*W+Math.round(px))*4+3]>128;let best=0;
+  for(let py=base-fs*.7;py<last;py+=4)for(let px=pad;px<W-pad;px+=4){if(!inside(px,py))continue;let r=1;while(r<160&&inside(px+r,py)&&inside(px-r,py)&&inside(px,py+r)&&inside(px,py-r))r++;if(r-Math.abs(px-W/2)*.003>best){best=r;O={x:px,y:py};}}
+  air.init(W,H);scroll();
+}
+function arcs(W,cy,ry,mob){const pad=W<=600?18:56,cx=W/2,rx=(W-2*pad)/2+(W<=600?6:28);
+  const pt=(a,k=1)=>[cx+rx*k*Math.cos(a*Math.PI/180),cy+ry*k*Math.sin(a*Math.PI/180)];
+  const [x1,y1]=pt(188),[x2,y2]=pt(352);document.getElementById('arc').setAttribute('d',`M${x1},${y1} A${rx},${ry} 0 0 1 ${x2},${y2}`);
+  const [a1,b1]=pt(-66,.93),[a2,b2]=pt(-38,.93);document.getElementById('arc2').setAttribute('d',`M${a1},${b1} A${rx*.93},${ry*.93} 0 0 1 ${a2},${b2}`);
+  const [sx,sy]=pt(-128);const sd=document.getElementById('sund');sd.setAttribute('cx',sx);sd.setAttribute('cy',sy);}
+function scroll(){
+  const r=st.getBoundingClientRect(),h=innerHeight;let p=Math.min(1,Math.max(0,-r.top/(st.offsetHeight-h)));if(rm)p=p>.5?1:0;P=p;
+  const z=Math.min(1,p/.8),e=z*z*z;
+  tg.setAttribute('transform',`translate(${O.x} ${O.y}) scale(${1+e*14}) translate(${-O.x} ${-O.y})`);document.getElementById('two').style.opacity=Math.max(0,1-z*3);
+  document.getElementById('bgr').style.opacity=Math.max(0,Math.min(1,1-(z-.35)/.4));
+  ui.style.opacity=Math.max(0,1-p*3.2);
+  img.style.transform=`scale(${1.6-e*.6})`;
+  const c=Math.max(0,(p-.72)/.28);cap.style.opacity=c;cap.style.translate=`0 ${(1-c)*24}px`;
+  stamp.style.filter=`opacity(${Math.max(0,1-p*3)})`;
+}
+// המדחום: יורד מ־34° ל־23° בכניסה ובגלילה. הצילומים מתקררים מזהב לכחול
+function temp(){const t=Math.round(34-Math.min(1,P*3+ (34-intro)/11*0)*11);return t;}
+// זרמי אויר
+const air={c:document.getElementById('air'),p:[],init(W,H){const dpr=Math.min(2,devicePixelRatio||1);this.W=W;this.H=H;this.c.width=W*dpr;this.c.height=H*dpr;this.c.style.width=W+'px';this.c.style.height=H+'px';this.x=this.c.getContext('2d');this.x.setTransform(dpr,0,0,dpr,0,0);
+  const n=W<=600?22:55;this.p=Array.from({length:n},()=>this.spawn(true));},
+ spawn(any){return{x:Math.random()*this.W,y:any?Math.random()*this.H:-20,v:.6+Math.random()*1.1,l:30+Math.random()*90,a:.06+Math.random()*.16,w:Math.random()*Math.PI*2}},
+ step(t){const x=this.x;x.clearRect(0,0,this.W,this.H);x.lineCap='round';
+  for(const q of this.p){q.w+=.01;const dx=q.x-M.x,dy=q.y-M.y,dd=Math.hypot(dx,dy);let push=0;if(dd<160){push=(160-dd)/160*3;}
+   q.x+=Math.sin(q.w)*.4+(dx/dd||0)*push;q.y+=q.v+(dy/dd||0)*push*.5;
+   if(q.y>this.H+40){Object.assign(q,this.spawn(false));}
+   const g=x.createLinearGradient(q.x,q.y-q.l,q.x,q.y);g.addColorStop(0,'rgba(191,227,245,0)');g.addColorStop(1,`rgba(191,227,245,${q.a})`);
+   x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(q.x-Math.sin(q.w)*6,q.y-q.l);x.quadraticCurveTo(q.x+Math.sin(q.w)*8,q.y-q.l/2,q.x,q.y);x.stroke();}}};
+// קולאז' צף: עומק לפי העכבר וריחוף עדין
+const S={x:0,y:0};
+addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;S.tx=(e.clientX/innerWidth-.5);S.ty=(e.clientY/innerHeight-.5);});
+let start=performance.now();
+function loop(now){const t=(now-start)/1000;
+  S.x+=((S.tx||0)-S.x)*.06;S.y+=((S.ty||0)-S.y)*.06;
+  if(!rm)air.step(t);requestAnimationFrame(loop);}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',layout);document.fonts.ready.then(()=>{layout();requestAnimationFrame(loop);});
+</script>
+</body></html>
