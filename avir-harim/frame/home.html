@@ -255,6 +255,67 @@ main.light section.why{background:#fff}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.mtrack{animation:none}.fr{transition:none}}
 
+
+/* ===================== מקצב וזיג־זג ===================== */
+html,body{overflow-x:clip}
+main.light,.film,.close,.foot{overflow-x:clip}
+main.light{position:relative;z-index:3;border-radius:56px 56px 0 0;margin-top:-56px;box-shadow:0 -30px 60px -20px rgba(0,0,0,.35)}
+.sec-head.end{text-align:left}.sec-head.end .kicker{justify-content:flex-end}
+.sec-head.center{text-align:center}.sec-head.center .kicker{justify-content:center}
+/* בהיקפים: שורות לסירוגין, נעות בכיוונים מנוגדים בגלילה */
+.scale .rows{margin-top:10px}
+.scale .row{border:0;padding:0;will-change:transform}
+.scale .r2{flex-direction:row-reverse}
+.scale .r2 .what{text-align:right}
+.scale .big{font-size:clamp(110px,19vw,300px)}
+.scale .row+.row{margin-top:-10px}
+/* פס תנועה */
+main.light section.band{padding:40px 0;overflow:hidden;background:var(--ink);color:#fff;border-radius:0}
+.bl{white-space:nowrap;font-weight:900;font-size:clamp(46px,6vw,92px);line-height:1.15;will-change:transform}
+.bl span{display:inline-block}
+.b2{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.b1 span{background:linear-gradient(90deg,#fff 0 40%,var(--sun) 40% 60%,#fff 60%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* שירותים: לוחות במדרגות */
+.services .acc{align-items:flex-end;height:560px}
+.services .pane:nth-child(1){height:100%}.services .pane:nth-child(2){height:88%}.services .pane:nth-child(3){height:76%}.services .pane:nth-child(4){height:64%}
+.services .tlink{display:block;width:max-content;margin-inline-start:auto}
+/* פרויקטים: גלילה אופקית נעוצה */
+.hpin{position:relative;background:var(--paper)}
+.hpin .projects{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hpin .strip{overflow:visible;scroll-snap-type:none;cursor:default;will-change:transform}
+.proj{flex-basis:420px;height:520px}
+.proj:nth-child(even){margin-top:60px}
+/* תהליך: קו במרכז, שלבים לסירוגין */
+.process .line-wrap{position:relative;display:block;max-width:1100px;margin:60px auto 0}
+.process .vline{position:absolute;top:0;bottom:0;right:50%;width:2px}
+.process .pl{gap:20px}
+.process .pl li{width:50%;padding-inline-start:60px;position:relative}
+.process .pl li:nth-child(even){margin-inline-start:50%;padding-inline-start:60px}
+.process .pl li:nth-child(odd){padding-inline-start:0;padding-inline-end:60px;flex-direction:row-reverse;text-align:left}
+.process .pl li::before{content:"";position:absolute;top:26px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--line);transition:.4s}
+.process .pl li:nth-child(odd)::before{left:-8px}.process .pl li:nth-child(even)::before{right:-8px}
+.process .pl li.in::before{background:var(--sun);border-color:var(--sun)}
+.process .pill{display:flex;width:max-content;margin:56px auto 0}
+/* למה: כרטיסים במדרגות */
+.pts div:nth-child(2){translate:0 40px}.pts div:nth-child(3){translate:0 80px}
+main.light section.why{padding-bottom:200px}
+/* וילות: הטקסט משמאל */
+.vcard::after{background:linear-gradient(90deg,rgba(4,26,42,.9),rgba(4,26,42,.2) 60%,rgba(4,26,42,0))}
+.vt{right:auto;left:56px;text-align:left}
+.vt .pill{margin-inline-start:auto}
+@media (max-width:960px){
+  .process .pl li,.process .pl li:nth-child(even),.process .pl li:nth-child(odd){width:auto;margin:0;padding-inline-start:40px;padding-inline-end:0;flex-direction:row;text-align:right}
+  .process .vline{right:0}.process .pl li::before,.process .pl li:nth-child(odd)::before,.process .pl li:nth-child(even)::before{right:-6px;left:auto}
+  .pts div:nth-child(2),.pts div:nth-child(3){translate:none}
+  .services .pane{height:120px!important}.services .pane.open{height:360px!important}.services .acc{height:auto}
+}
+@media (max-width:600px){
+  main.light{border-radius:32px 32px 0 0;margin-top:-32px}
+  .scale .big{font-size:26vw}
+  .proj{flex-basis:80vw;height:440px}.proj:nth-child(even){margin-top:30px}
+  .vcard::after{background:linear-gradient(0deg,rgba(4,26,42,.92),rgba(4,26,42,.1) 70%)}.vt{left:22px;right:22px;text-align:right}
+  .sec-head.end{text-align:right}.sec-head.end .kicker{justify-content:flex-start}
+}
 </style></head>
 <body>
 <div class="stage">
@@ -307,9 +368,9 @@ main.light section.why{background:#fff}
 <section class="scale">
   <p class="kicker">בהיקפים</p>
   <div class="rows">
-    <div class="row"><span class="big" data-fill>עשרות</span><span class="what">בניינים, דירות<br>ופרויקטים</span></div>
-    <div class="row"><span class="big" data-fill>אלפי</span><span class="what">מזגנים<br>שהותקנו</span></div>
-    <div class="row"><span class="big" data-fill>מאות</span><span class="what">לקוחות<br>מרוצים</span></div>
+    <div class="row r1" data-dir="1"><span class="big" data-fill>עשרות</span><span class="what">בניינים, דירות<br>ופרויקטים</span></div>
+    <div class="row r2" data-dir="-1"><span class="big" data-fill>אלפי</span><span class="what">מזגנים<br>שהותקנו</span></div>
+    <div class="row r3" data-dir="1"><span class="big" data-fill>מאות</span><span class="what">לקוחות<br>מרוצים</span></div>
   </div>
 </section>
 
@@ -321,9 +382,15 @@ main.light section.why{background:#fff}
   </div></div>
 </section>
 
+<!-- ===================== פס תנועה ===================== -->
+<section class="band" aria-hidden="true">
+  <div class="bl b1"><span>הכנות צנרת · התקנה · מסירה · סטנדרט עבודה גבוה · הכנות צנרת · התקנה · מסירה · סטנדרט עבודה גבוה ·</span></div>
+  <div class="bl b2"><span>בנימין · ירושלים · המרכז · מגורים · וילות ובתים גדולים · בנימין · ירושלים · המרכז · מגורים · וילות ובתים גדולים ·</span></div>
+</section>
+
 <!-- ===================== 5 · שירותים ===================== -->
 <section class="services">
-  <div class="sec-head"><p class="kicker">מה אנחנו עושים</p><h2>ארבעה שירותים, <em>צוות אחד</em></h2></div>
+  <div class="sec-head end"><p class="kicker">מה אנחנו עושים</p><h2>ארבעה שירותים, <em>צוות אחד</em></h2></div>
   <div class="acc">
     <article class="pane open"><img src="assets/s-1.jpg" alt=""><div class="pt"><span>01</span><h3>הכנות צנרת לפרויקטים</h3><p>צנרת מוכנה בשלב השלד, לפי התוכניות.</p></div></article>
     <article class="pane"><img src="assets/s-2.jpg" alt=""><div class="pt"><span>02</span><h3>התקנת מערכות מיזוג</h3><p>מותקנות ונבדקות בגמר.</p></div></article>
@@ -334,8 +401,8 @@ main.light section.why{background:#fff}
 </section>
 
 <!-- ===================== 6 · פרויקטים ===================== -->
-<section class="projects">
-  <div class="sec-head row-head"><div><p class="kicker">פרויקטים</p><h2>פרויקטים למגורים, <em>מבנימין ועד ירושלים</em></h2></div><span class="drag">גררו ←→</span></div>
+<div class="hpin" id="hpin"><section class="projects">
+  <div class="sec-head row-head"><div><p class="kicker">פרויקטים</p><h2>פרויקטים למגורים, <em>מבנימין ועד ירושלים</em></h2></div><span class="drag">גללו למטה, הפרויקטים זזים ←</span></div>
   <div class="strip" id="strip">
     <article class="proj"><img src="assets/p-1.jpg" alt=""><div><span class="tag">הכנות צנרת</span><h3>הטרסה, עלי</h3></div></article>
     <article class="proj"><img src="assets/p-2.jpg" alt=""><div><span class="tag">הכנות צנרת והתקנה</span><h3>ברוכין</h3></div></article>
@@ -343,11 +410,11 @@ main.light section.why{background:#fff}
     <article class="proj"><img src="assets/p-4.jpg" alt=""><div><span class="tag">הכנות צנרת</span><h3>בניין בירושלים</h3></div></article>
     <a class="proj more"><b>לכל<br>הפרויקטים</b><i>←</i></a>
   </div>
-</section>
+</section></div>
 
 <!-- ===================== 7 · איך עובדים ===================== -->
 <section class="process">
-  <div class="sec-head"><p class="kicker">איך עובדים איתנו</p><h2>מהודעה ועד מסירה, <em>בחמישה שלבים</em></h2></div>
+  <div class="sec-head center"><p class="kicker">איך עובדים איתנו</p><h2>מהודעה ועד מסירה, <em>בחמישה שלבים</em></h2></div>
   <div class="line-wrap">
     <div class="vline"><i></i><span class="sundot"></span></div>
     <ol class="pl">
@@ -363,7 +430,7 @@ main.light section.why{background:#fff}
 
 <!-- ===================== 8 · שאלות ===================== -->
 <section class="faq">
-  <div class="sec-head"><p class="kicker">שאלות שיזמים שואלים</p></div>
+  <div class="sec-head end"><p class="kicker">שאלות שיזמים שואלים</p></div>
   <div class="qs">
     <div><h3>באילו אזורים אתם עובדים?</h3><p>בנימין, ירושלים והמרכז. בפרויקט גדול מגיעים גם רחוק יותר.</p></div>
     <div><h3>כמה זה עולה?</h3><p>תלוי בהיקף ובסוג המערכות. שולחים הודעה ומקבלים הצעת מחיר.</p></div>
@@ -373,7 +440,7 @@ main.light section.why{background:#fff}
 
 <!-- ===================== 9 · למה אויר הרים ===================== -->
 <section class="why">
-  <div class="sec-head"><p class="kicker">למה אויר הרים</p><h2>קבלנים <em>חוזרים</em> אלינו</h2></div>
+  <div class="sec-head center"><p class="kicker">למה אויר הרים</p><h2>קבלנים <em>חוזרים</em> אלינו</h2></div>
   <div class="pts">
     <div><span>01</span><h3>סטנדרט עבודה גבוה</h3><p>עובדים לפי התוכניות, ומתאמים כל שלב.</p></div>
     <div><span>02</span><h3>יחס אישי</h3><p>מקצועיות מלאה, ביחד עם קשר חם ואדיב.</p></div>
@@ -505,6 +572,24 @@ function all(){filmScroll();procScroll();}
 addEventListener('scroll',all,{passive:true});addEventListener('resize',()=>{closeWord();all();});
 document.fonts.ready.then(()=>{closeWord();all();});
 document.querySelectorAll('main.light .sec-head, main.light .rows, main.light .acc, main.light .strip, main.light .qs, main.light .pts, .villa .vcard, .close .csub, .close .cctas').forEach(el=>{el.classList.add('rv');io.observe(el);});
+})();
+</script>
+<script>
+(()=>{
+// בהיקפים: שורות נעות בכיוונים מנוגדים
+const rows=[...document.querySelectorAll('.scale .row')],sc=document.querySelector('.scale');
+// פס תנועה: נע לפי הגלילה, ומאיץ לפי מהירות הגלילה
+const b1=document.querySelector('.b1'),b2=document.querySelector('.b2'),band=document.querySelector('.band');
+// פרויקטים: גלילה אנכית מזיזה את הפס לרוחב
+const old=document.getElementById('strip');old.replaceWith(old.cloneNode(true));const hp=document.getElementById('hpin'),strip=document.getElementById('strip');strip.classList.add('in');
+function setH(){const extra=strip.scrollWidth-innerWidth+112;hp.style.height=(innerHeight+Math.max(0,extra))+'px';hp.dataset.extra=Math.max(0,extra);}
+let lastY=scrollY,vel=0;
+function f(){const y=scrollY;vel=vel*.85+(y-lastY)*.15;lastY=y;const h=innerHeight;
+  {const r=sc.getBoundingClientRect();const p=(h-r.top)/(h+r.height);rows.forEach(row=>{const d=+row.dataset.dir;row.style.transform=`translateX(${d*(p-.5)*220}px)`;});}
+  {const r=band.getBoundingClientRect();const p=(h-r.top)/(h+r.height);const k=Math.min(80,Math.abs(vel)*3);b1.style.transform=`translateX(${(p-.5)*600+ k}px)`;b2.style.transform=`translateX(${-(p-.5)*600-k}px)`;}
+  {const r=hp.getBoundingClientRect();const ex=+hp.dataset.extra||0;const p=Math.min(1,Math.max(0,-r.top/(hp.offsetHeight-h)));strip.style.transform=`translateX(${p*ex}px)`;}
+  requestAnimationFrame(f);}
+addEventListener('resize',setH);document.fonts.ready.then(()=>{setH();requestAnimationFrame(f);});
 })();
 </script>
 </body></html>
