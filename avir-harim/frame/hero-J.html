@@ -103,12 +103,13 @@ header .pill{padding:12px 22px;font-size:16px}
 .stamp .sun{width:46px;height:46px;border-radius:50%;background:var(--sun);box-shadow:0 0 30px 6px rgba(249,188,22,.25)}
 .stamp .mt{position:absolute;width:64px;height:34px;bottom:46px;background:#45A9DF;clip-path:polygon(0 100%,30% 30%,42% 52%,60% 0,100% 100%);opacity:.95}
 @keyframes spin{to{transform:rotate(-360deg)}}
+@media (max-width:600px){.stamp{display:none}}
 </style></head>
 <body>
 <div class="stage">
 <section class="hero">
   <div class="photo"><img src="assets/hero-street-golden.jpg" alt="קווי צנרת מיזוג פרושים לאורך רחוב בשכונה חדשה"></div>
-  <svg class="knock" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse"><rect id="mr" fill="#fff"/><g id="tg"><text id="tw" fill="#000" stroke="#000" stroke-linejoin="round" font-family="Telem" font-weight="900" text-anchor="middle" letter-spacing="-0.02em">אויר הרים</text></g></mask>
+  <svg class="knock" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse"><rect id="mr" fill="#fff"/><g id="tg"><text id="tw" fill="#000" stroke="#000" stroke-linejoin="round" font-family="Telem" font-weight="900" text-anchor="start" style="unicode-bidi:bidi-override;direction:ltr">אויר הרים</text></g></mask>
     <radialGradient id="bgg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0B3652"/><stop offset=".7" stop-color="#041A2A"/></radialGradient></defs>
     <rect id="bgr" fill="url(#bgg)" mask="url(#m)"/><text id="two" fill="none" stroke="none" font-family="Telem" font-weight="900" text-anchor="middle"></text></svg>
   <canvas id="air"></canvas>
@@ -142,14 +143,23 @@ let O={x:0,y:0},M={x:0,y:0},T=0,P=0,intro=34;
 function layout(){
   const W=hero.clientWidth,H=hero.clientHeight,mob=W<=600,pad=mob?18:56;
   for(const id of ['mr','bgr']){const r=document.getElementById(id);r.setAttribute('width',W);r.setAttribute('height',H);}
-  const lines=mob?['אויר','הרים']:['אויר הרים'],two=document.getElementById('two');
-  const setLines=(el,fs,x,y0,lh)=>{el.textContent='';lines.forEach((t,i)=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',x);ts.setAttribute('y',y0+i*lh);ts.textContent=t;el.appendChild(ts);});el.setAttribute('font-size',fs);};
-  setLines(tw,100,W/2,0,0);let wmax=0;for(const ts of tw.children)wmax=Math.max(wmax,ts.getComputedTextLength());
-  const fs=Math.min(100*(W-2*pad-(mob?10:20))/wmax,H*(mob?.24:.42)),lh=fs*.9;
+  // ריווח אופטי: כל אות ממוקמת לפי הדיו שלה, כך שהרווח בין האותיות שווה בדיוק
+  const lines=mob?['אויר','הרים']:['אויר הרים'],SW=.045,GAP=.075,WS=.30;
+  const mc=document.createElement('canvas').getContext('2d');
+  const ink=(ch,f)=>{mc.font=`900 ${f}px Telem`;mc.direction='ltr';mc.textAlign='left';const m=mc.measureText(ch);return {l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight}};
+  const lay=(t,f)=>{const ch=[...t],sw=f*SW;let parts=[],w=0;ch.forEach((c,i)=>{if(c===' '){w+=f*WS;parts.push(null);return;}const k=ink(c,f);const iw=k.l+k.r+sw;parts.push({c,k,iw});w+=iw;if(i<ch.length-1&&ch[i+1]!==' ')w+=f*GAP;});return {parts,w};};
+  let wmax=0;lines.forEach(t=>wmax=Math.max(wmax,lay(t,100).w));
+  const fs=Math.min(100*(W-2*pad-(mob?6:16))/wmax,H*(mob?.24:.42)),lh=fs*.9,sw=fs*SW;
   const l1=document.querySelector('.l1'),top=l1.offsetTop+l1.offsetHeight+(mob?18:40),base=top+fs*.74,last=base+(lines.length-1)*lh;
-  setLines(tw,fs,W/2,base,lh);setLines(two,fs,W/2,base,lh);tw.setAttribute('stroke-width',fs*.045);
+  const glyphs=[];
+  lines.forEach((t,li)=>{const L=lay(t,fs);let R=W/2+L.w/2;const y=base+li*lh;const ch=[...t];
+    L.parts.forEach((p,i)=>{if(!p){R-=fs*WS;return;}const right=R-sw/2;glyphs.push({c:p.c,x:right-p.k.r,y});R-=p.iw;if(i<ch.length-1&&ch[i+1]!==' ')R-=fs*GAP;});});
+  const put=el=>{el.textContent='';el.setAttribute('font-size',fs);el.setAttribute('text-anchor','start');el.setAttribute('direction','ltr');el.removeAttribute('letter-spacing');
+    glyphs.forEach(g=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',g.x);ts.setAttribute('y',g.y);ts.textContent=g.c;el.appendChild(ts);});};
+  put(tw);put(document.getElementById('two'));tw.setAttribute('stroke-width',sw);
   if(mob){document.querySelector('.bottom').style.top=(last+34)+'px';document.querySelector('.bottom').style.bottom='auto';}
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';x.font=`900 ${fs}px Telem`;x.textAlign='center';x.lineWidth=fs*.045;x.lineJoin='round';lines.forEach((t,i)=>{x.fillText(t,W/2,base+i*lh);x.strokeText(t,W/2,base+i*lh);});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='ltr';x.textAlign='left';x.font=`900 ${fs}px Telem`;x.lineWidth=sw;x.lineJoin='round';
+  glyphs.forEach(g=>{x.fillText(g.c,g.x,g.y);x.strokeText(g.c,g.x,g.y);});
   const d=x.getImageData(0,0,W,H).data,inside=(px,py)=>px>=0&&py>=0&&px<W&&py<H&&d[(Math.round(py)*W+Math.round(px))*4+3]>128;let best=0;
   for(let py=base-fs*.7;py<last;py+=4)for(let px=pad;px<W-pad;px+=4){if(!inside(px,py))continue;let r=1;while(r<160&&inside(px+r,py)&&inside(px-r,py)&&inside(px,py+r)&&inside(px,py-r))r++;if(r-Math.abs(px-W/2)*.003>best){best=r;O={x:px,y:py};}}
   air.init(W,H);scroll();
