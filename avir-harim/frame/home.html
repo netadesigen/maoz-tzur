@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אויר הרים – דף הבית (מסגרת)</title>
+<!-- הפונט טלם נטען מקומית לצילום המסך בלבד. אין להעלות את קבצי הפונט. -->
+<!--
+  קומפוזיציה במרכז, בשכבות. בלי חלוקה של טקסט מימין וצילום משמאל.
+  1. זרמי אויר: קווים דקים של אויר קר שזורמים על המסך ונדחפים מהעכבר
+  2. קולאז' צף: חמישה צילומים מהעבודה בעומקים שונים, שזזים עם העכבר וצפים לאט
+  3. הצילום בתוך המילה "לפרויקטים", ובגלילה הוא נפתח למסך מלא
+  4. מדחום: מ־34° ל־23°. הצילומים "מתקררים" מזהב לכחול בזמן הגלילה
+-->
+<style>
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Regular.otf);font-weight:400}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Bold.otf);font-weight:700}
+@font-face{font-family:Telem;src:url(/tmp/claude-0/s/447574482111/scratchpad/fontspec/f/Telem-Black.otf);font-weight:900}
+:root{--dark:#041A2A;--sky:#45A9DF;--sun:#F9BC16;--ink:#0B2233}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Telem,sans-serif;background:var(--dark);color:#fff}
+a{color:inherit;text-decoration:none}
+.stage{height:280vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;min-height:700px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,#0B3652 0%,var(--dark) 70%)}
+.photo{position:absolute;inset:0;z-index:0}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 75%;transform:scale(1.6);transform-origin:50% 100%}
+.knock{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+#air{position:absolute;inset:0;z-index:2;pointer-events:none}
+header{position:absolute;inset:0 0 auto 0;height:104px;display:flex;align-items:center;gap:40px;padding:0 56px;z-index:9}
+header .logo{height:72px}
+nav{display:flex;gap:32px}nav a{font-size:18px;font-weight:700;opacity:.9;white-space:nowrap}
+.h-actions{margin-inline-start:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;white-space:nowrap;background:var(--sun);color:var(--ink)}
+.pill svg{width:20px;height:20px}
+header .pill{padding:12px 22px;font-size:16px}
+.ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ui a,.ui .card{pointer-events:auto}
+.chip{position:absolute;top:150px;left:50%;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid rgba(69,169,223,.45);border-radius:999px;font-size:16px;font-weight:700;color:#cfe6f5;white-space:nowrap;background:rgba(4,26,42,.5);backdrop-filter:blur(6px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(249,188,22,.2)}
+.l1{position:absolute;top:168px;left:0;right:0;text-align:center;font-size:clamp(34px,3.6vw,56px);font-weight:900;line-height:1.1;white-space:nowrap}
+.l1 em{font-style:normal;color:var(--sun)}
+/* תכשיטים */
+#jw{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%;overflow:visible}
+.tag{position:absolute;z-index:6;font-size:13px;font-weight:700;letter-spacing:.04em;color:#9fc3d9;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.tag i{display:block;width:28px;height:1px;background:rgba(159,195,217,.6)}
+.t1{right:56px;top:50%}.t2{left:56px;top:50%}
+.scrollcue{position:absolute;z-index:6;right:56px;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#9fc3d9;writing-mode:vertical-rl}
+.scrollcue::after{content:"";width:1px;height:46px;background:linear-gradient(180deg,#9fc3d9,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bottom{position:absolute;left:50%;translate:-50% 0;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.sub{font-size:23px;font-weight:700;color:#e3f0f8;white-space:nowrap}
+.sub b{color:#fff;font-weight:900}
+.ctas{display:flex;align-items:center;gap:24px}
+.ctas .pill{padding:18px 30px;font-size:19px}
+.link{font-size:18px;font-weight:700;border-bottom:2px solid var(--sky);padding-bottom:3px;white-space:nowrap}
+/* קולאז' צף */
+.card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);will-change:transform;transition:box-shadow .3s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(calc(var(--warm,1)*.25)) saturate(calc(1 + var(--warm,1)*.15)) hue-rotate(calc((1 - var(--warm,1))*-12deg))}
+.card::after{content:"";position:absolute;inset:0;background:#45A9DF;mix-blend-mode:color;opacity:calc((1 - var(--warm,1))*.45)}
+.card span{position:absolute;z-index:2;bottom:10px;right:10px;background:rgba(4,26,42,.8);font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.card span b{color:var(--sun)}
+.card:hover{box-shadow:0 40px 80px -20px rgba(69,169,223,.5)}
+.c1{width:230px;height:290px;top:120px;left:4%}
+.c2{width:260px;height:180px;top:132px;right:5%}
+.c3{width:200px;height:250px;top:470px;left:9%}
+.c4{width:240px;height:170px;top:500px;right:8%}
+.c5{width:170px;height:120px;top:340px;right:2%}
+/* מדחום */
+.cap{position:absolute;z-index:7;right:56px;left:56px;bottom:64px;opacity:0;text-align:center}
+.cap h2{font-size:64px;font-weight:900;line-height:1}
+.cap p{margin-top:12px;font-size:20px;font-weight:700}
+.burger{display:none}.mbar{display:none}
+@media (max-width:960px){nav,header .pill{display:none}.burger{display:block;margin-inline-start:auto;width:28px}.burger span{display:block;height:2.5px;background:#fff;border-radius:2px;margin:6px 0}.c5,.c3{display:none}}
+@media (max-width:600px){
+  header{height:72px;padding:0 18px}header .logo{height:52px}
+  .chip{top:92px;font-size:13px;padding:6px 12px}
+  .l1{top:100px;font-size:8.6vw}
+  .tag,.scrollcue{display:none}
+  .ctas .pill{display:none}
+  .stamp{display:none}
+  .bottom{left:18px;right:18px;translate:none;bottom:22px;gap:14px}
+  .sub{font-size:16px;white-space:normal}
+  .ctas{flex-direction:column;align-items:stretch;width:100%;gap:12px}.ctas .pill{justify-content:center;padding:15px;font-size:18px}
+  .link{align-self:center}
+    .cap{right:18px;left:18px;bottom:96px}.cap h2{font-size:34px}
+  .hero{height:calc(100svh - 70px)}
+  .mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;gap:10px;padding:10px 14px;background:rgba(4,26,42,.95);border-top:1px solid rgba(255,255,255,.12)}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-weight:700;font-size:16px}
+  .mbar .w{background:var(--sun);color:var(--ink)}.mbar .t{flex:0 0 120px;border:1.5px solid #fff}
+}
+/* כניסה */
+.card{opacity:0;animation:pop .9s cubic-bezier(.2,.9,.2,1.15) forwards}
+.c2{animation-delay:.5s}.c1{animation-delay:.62s}.c4{animation-delay:.74s}.c3{animation-delay:.86s}.c5{animation-delay:.98s}
+.l1,.bottom,.stamp{opacity:0;animation:fu .8s ease-out forwards}
+.l1{animation-delay:.25s}.bottom{animation-delay:1.1s}.stamp{animation-delay:1.4s}
+.photo{opacity:0;animation:fi 1.2s ease-out .4s forwards}
+.tag,.scrollcue{opacity:0;animation:fi .8s ease-out 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes fu{from{opacity:0;margin-top:18px}to{opacity:1;margin-top:0}}
+@keyframes fi{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.l1,.bottom,.stamp,.knock,.photo,.stamp svg{animation:none;opacity:1}}
+.stamp{position:absolute;z-index:6;left:48px;bottom:40px;width:150px;height:150px;display:grid;place-items:center}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.stamp text{font-family:Telem;font-weight:700;font-size:17px;fill:#cfe6f5;letter-spacing:.06em}
+.stamp .sun{width:46px;height:46px;border-radius:50%;background:var(--sun);box-shadow:0 0 30px 6px rgba(249,188,22,.25)}
+.stamp .mt{position:absolute;width:64px;height:34px;bottom:46px;background:#45A9DF;clip-path:polygon(0 100%,30% 30%,42% 52%,60% 0,100% 100%);opacity:.95}
+@keyframes spin{to{transform:rotate(-360deg)}}
+@media (max-width:600px){.stamp{display:none}}
+
+/* ===================== אזורים אחרי הפתיח ===================== */
+:root{--paper:#F5F8FA;--skyT:#1F78AE;--line:#dbe6ee}
+/* 2 · הסרט */
+.film{height:340vh;position:relative;background:var(--dark)}
+.film-in{position:sticky;top:0;height:100svh;overflow:hidden}
+.fr{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.fr.on{clip-path:inset(0 0 0 0)}
+.fr img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease-out}
+.fr.on img{transform:scale(1)}
+.film-shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(4,26,42,.85) 0%,rgba(4,26,42,.5) 40%,rgba(4,26,42,0) 70%),linear-gradient(0deg,rgba(4,26,42,.7),rgba(4,26,42,0) 40%)}
+.stage-word{position:absolute;left:56px;bottom:20px;font-weight:900;font-size:min(22vw,320px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55)}
+.stage-word span{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;translate:0 40px;transition:opacity .6s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.stage-word span.on{opacity:1;translate:0 0}
+.film-text{position:absolute;right:56px;top:50%;translate:0 -50%;width:min(460px,40%);display:flex;gap:28px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:30px}
+.steps li{opacity:.35;transition:opacity .5s}
+.steps li.on{opacity:1}
+.steps b{display:block;font-size:30px;font-weight:900;white-space:nowrap}
+.steps li.on b{color:var(--sun)}
+.steps p{margin-top:8px;font-size:19px;font-weight:700;line-height:1.45;color:#e3f0f8;text-wrap:pretty}
+.prog{position:relative;width:2px;flex-shrink:0;background:rgba(255,255,255,.2)}
+.prog i{position:absolute;top:0;right:0;width:2px;background:var(--sun);height:0}
+.sundot{position:absolute;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:0 0 18px 4px rgba(249,188,22,.4);top:0}
+/* בהיר */
+main.light{background:var(--paper);color:var(--ink)}
+main.light section{padding:clamp(90px,10vw,150px) 56px}
+.kicker{font-size:16px;font-weight:700;color:var(--skyT);letter-spacing:.04em;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--sun);border-radius:2px}
+.sec-head h2{margin-top:14px;font-size:clamp(38px,4.4vw,68px);font-weight:900;line-height:1.05;text-wrap:balance}
+.sec-head h2 em{font-style:normal;color:var(--skyT)}
+.tlink{display:inline-block;margin-top:40px;font-size:19px;font-weight:700;border-bottom:2px solid var(--sun);padding-bottom:3px;white-space:nowrap;color:var(--ink)}
+/* 3 · בהיקפים */
+.scale .rows{margin-top:30px;display:flex;flex-direction:column}
+.scale .row{display:flex;align-items:center;justify-content:space-between;gap:30px;border-bottom:1px solid var(--line);padding:6px 0}
+.scale .big{font-size:clamp(90px,15vw,240px);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink);background:linear-gradient(90deg,var(--ink),var(--ink)) no-repeat right/0% 100%;-webkit-background-clip:text;background-clip:text;transition:background-size 1.2s cubic-bezier(.6,0,.2,1)}
+.scale .big.in{background-size:100% 100%}
+.scale .row:nth-child(2) .big{-webkit-text-stroke-color:var(--skyT);background-image:linear-gradient(90deg,var(--skyT),var(--skyT))}
+.scale .what{font-size:clamp(20px,2vw,30px);font-weight:900;line-height:1.2;text-align:left}
+/* 4 · לוגואים */
+main.light section.logos{padding-top:0;padding-bottom:40px}
+.marq{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mtrack{display:flex;gap:18px;width:max-content;animation:marq 28s linear infinite}
+.mtrack span{flex:0 0 auto;padding:22px 42px;border:1.5px dashed #b9cfdd;border-radius:16px;font-size:18px;font-weight:700;color:#6b8394;white-space:nowrap}
+@keyframes marq{to{transform:translateX(50%)}}
+/* 5 · שירותים: לוחות נפתחים */
+.acc{margin-top:46px;display:flex;gap:14px;height:520px}
+.pane{position:relative;flex:1;border-radius:22px;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.6,0,.2,1);background:var(--ink)}
+.pane.open{flex:3.2}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .6s,transform 1.2s}
+.pane.open img{opacity:1;transform:scale(1.03)}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,26,42,.92),rgba(4,26,42,.2) 55%,rgba(4,26,42,0))}
+.pt{position:absolute;z-index:2;right:26px;left:26px;bottom:26px;color:#fff}
+.pt span{font-size:15px;font-weight:900;color:var(--sun)}
+.pt h3{margin-top:8px;font-size:26px;font-weight:900;line-height:1.15}
+.pt p{margin-top:10px;font-size:18px;font-weight:700;color:#e3f0f8;max-width:420px;opacity:0;translate:0 10px;transition:opacity .4s .2s,translate .4s .2s}
+.pane.open .pt p{opacity:1;translate:0 0}
+/* 6 · פרויקטים: פס נגרר */
+.row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.drag{font-size:15px;font-weight:700;color:var(--skyT);white-space:nowrap}
+.strip{margin:46px -56px 0;padding:0 56px 10px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.proj{position:relative;flex:0 0 380px;height:500px;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:var(--ink);color:#fff}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.proj:hover img{transform:scale(1.05)}
+.proj::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,26,42,.85),rgba(4,26,42,0) 50%)}
+.proj>div{position:absolute;z-index:2;right:24px;left:24px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.proj h3{margin:0;font-size:30px;font-weight:900;white-space:nowrap}
+.tag{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-size:14px;font-weight:700;white-space:nowrap}
+.proj.more{flex-basis:260px;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:28px}
+.proj.more::after{display:none}
+.proj.more b{font-size:34px;font-weight:900;line-height:1.05}.proj.more i{font-style:normal;font-size:44px;font-weight:900}
+/* 7 · תהליך */
+.line-wrap{margin-top:50px;display:flex;gap:40px}
+.vline{position:relative;width:2px;background:var(--line);flex-shrink:0}
+.vline i{position:absolute;top:0;right:0;width:2px;height:0;background:var(--sun)}
+.pl{list-style:none;display:flex;flex-direction:column;gap:34px;flex:1}
+.pl li{display:flex;gap:30px;align-items:baseline;opacity:.3;transition:opacity .5s}
+.pl li.in{opacity:1}
+.pl b{font-size:56px;font-weight:900;color:var(--skyT);line-height:1;width:90px;flex-shrink:0}
+.pl h3{font-size:30px;font-weight:900}
+.pl p{margin-top:6px;font-size:19px;font-weight:700;color:#3d5566}
+.process .pill{margin-top:46px;padding:17px 30px;font-size:19px}
+/* 8 · שאלות */
+main.light section.faq{padding-top:40px}
+.qs{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--line);padding-top:36px}
+.qs h3{font-size:24px;font-weight:900;line-height:1.25}
+.qs p{margin-top:12px;font-size:18px;font-weight:700;line-height:1.55;color:#3d5566}
+/* 9 · למה */
+.why{background:#fff}
+main.light section.why{background:#fff}
+.pts{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pts div{padding:34px;border-radius:22px;background:var(--paper);transition:transform .4s,background .4s}
+.pts div:hover{transform:translateY(-6px);background:#EAF4FB}
+.pts span{font-size:15px;font-weight:900;color:var(--skyT)}
+.pts h3{margin-top:18px;font-size:30px;font-weight:900;line-height:1.1}
+.pts p{margin-top:12px;font-size:18px;font-weight:700;line-height:1.55;color:#3d5566}
+/* 10 · וילות */
+.vcard{position:relative;display:block;height:480px;border-radius:28px;overflow:hidden;background:var(--ink);color:#fff}
+.vcard img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.vcard:hover img{transform:scale(1.04)}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(4,26,42,.88),rgba(4,26,42,.2) 60%,rgba(4,26,42,0))}
+.vt{position:absolute;z-index:2;right:56px;top:50%;translate:0 -50%;max-width:520px}
+.vt h2{font-size:clamp(36px,4vw,60px);font-weight:900;line-height:1.05}
+.vt p{margin-top:14px;font-size:21px;font-weight:700;color:#e3f0f8}
+.pill.w{margin-top:26px;padding:15px 26px;font-size:18px;background:#fff;color:var(--ink)}
+/* 11 · CTA סוגר */
+.close{position:relative;background:radial-gradient(70% 60% at 50% 40%,#0B3652 0%,var(--dark) 70%);color:#fff;padding:110px 56px 120px;text-align:center;overflow:hidden}
+.cword{display:block;width:100%;height:clamp(160px,22vw,330px)}
+.sr{position:absolute;clip:rect(0 0 0 0)}
+.csub{margin-top:18px;font-size:24px;font-weight:700;color:#e3f0f8}
+.cctas{margin-top:34px;display:flex;justify-content:center;align-items:center;gap:26px}
+.cctas .pill{padding:19px 34px;font-size:20px}
+.phone2{font-size:19px;font-weight:700;color:#cfe6f5;white-space:nowrap}.phone2 b{direction:ltr;unicode-bidi:isolate;color:#fff}
+.stamp.s2{position:absolute;left:56px;bottom:50px}
+/* פוטר */
+.foot{background:#031421;color:#cfe6f5;padding:70px 56px 30px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot img{height:80px;width:auto;align-self:flex-start;object-fit:contain}.foot p{margin-top:16px;font-size:16px;font-weight:700;max-width:300px}
+.foot h4{font-size:15px;font-weight:900;color:#fff;margin-bottom:14px}
+.fcol{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:700}
+.fcol a,.fcol span{white-space:nowrap}.ltr{direction:ltr;text-align:right}
+.legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;gap:26px;font-size:14px;color:#7f9fb4}
+.legal span{margin-inline-start:auto}
+/* חשיפה בגלילה */
+.rv{opacity:0;translate:0 30px;transition:opacity .9s ease-out,translate .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+/* מובייל */
+@media (max-width:960px){
+  .film-text{width:auto;left:40px}.stage-word{font-size:34vw}
+  .acc{flex-direction:column;height:auto}.pane{flex:none;height:120px}.pane.open{height:360px}
+  .qs,.pts{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .film-text{right:18px;left:18px;top:auto;bottom:110px;translate:none}
+  .steps b{font-size:22px}.steps p{font-size:16px}.steps{gap:18px}
+  .stage-word{left:18px;bottom:auto;top:90px;font-size:30vw;-webkit-text-stroke-width:1.5px}
+  .film-shade{background:linear-gradient(0deg,rgba(4,26,42,.92) 0%,rgba(4,26,42,.6) 55%,rgba(4,26,42,.2) 100%)}
+  main.light section{padding:80px 18px}
+  .scale .big{font-size:22vw;-webkit-text-stroke-width:1.5px}.scale .what{font-size:17px}
+  .mtrack span{padding:16px 26px;font-size:15px}
+  .strip{margin:30px -18px 0;padding:0 18px 10px}.proj{flex-basis:78%;height:400px}.proj.more{flex-basis:60%}
+  .row-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .pl b{font-size:38px;width:56px}.pl h3{font-size:22px}.pl p{font-size:16px}.line-wrap{gap:22px}
+  .vcard{height:520px}.vcard::after{background:linear-gradient(0deg,rgba(4,26,42,.92),rgba(4,26,42,.1) 70%)}.vt{right:22px;left:22px;top:auto;bottom:26px;translate:none}
+  .close{padding:80px 18px 120px}.csub{font-size:18px}.cctas{flex-direction:column;gap:16px}.cctas .pill{display:none}
+  .stamp.s2{display:none}
+  .foot{grid-template-columns:1fr;padding:50px 18px 100px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.mtrack{animation:none}.fr{transition:none}}
+
+</style></head>
+<body>
+<div class="stage">
+<section class="hero">
+  <div class="photo"><img src="assets/hero-street-golden.jpg" alt="קווי צנרת מיזוג פרושים לאורך רחוב בשכונה חדשה"></div>
+  <svg class="knock" aria-hidden="true"><defs><mask id="m" maskUnits="userSpaceOnUse"><rect id="mr" fill="#fff"/><g id="tg"><text id="tw" fill="#000" stroke="#000" stroke-linejoin="round" font-family="Telem" font-weight="900" text-anchor="start" style="unicode-bidi:bidi-override;direction:ltr">אויר הרים</text></g></mask>
+    <radialGradient id="bgg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#0B3652"/><stop offset=".7" stop-color="#041A2A"/></radialGradient></defs>
+    <rect id="bgr" fill="url(#bgg)" mask="url(#m)"/><text id="two" fill="none" stroke="none" font-family="Telem" font-weight="900" text-anchor="middle"></text></svg>
+  <canvas id="air"></canvas>
+  
+  <span class="scrollcue">גללו לפרויקטים</span>
+  <header>
+    <img class="logo" src="assets/logo-header-dark.png" alt="אויר הרים – מיזוג אויר">
+    <nav><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></nav>
+    <div class="h-actions"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a></div>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </header>
+  <div class="ui">
+    <h1 class="l1">מיזוג אויר <em>לפרויקטים</em></h1>
+    <div class="bottom"><p class="sub">הכנות צנרת בשלב השלד, והתקנה בגמר. <b>בסטנדרט עבודה גבוה.</b></p>
+      <div class="ctas"><a class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a><a class="link">לפרויקטים שלנו ←</a></div></div>
+  </div>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <text direction="ltr" unicode-bidi="bidi-override" style="direction:ltr;unicode-bidi:bidi-override"><textPath href="#circ" startOffset="0" textLength="460" lengthAdjust="spacing">· םירה ריוא · הנקתה · תרנצ תונכה · ריוא גוזימ</textPath></text></svg>
+    <span class="sun"></span><span class="mt"></span></div>
+  <div class="cap"><h2>אנחנו נכנסים לפרויקט לפני שיש קירות</h2><p>הכנות צנרת · התקנה · מסירה</p></div>
+</section>
+</div>
+<!-- ===================== 2 · הרגע הגדול: הסרט בגלילה ===================== -->
+<div class="film" id="film">
+  <section class="film-in">
+    <figure class="fr on" data-i="0"><img src="assets/f-1.jpg" alt="צמות צנרת מיזוג על רצפת שלד"></figure>
+    <figure class="fr" data-i="1"><img src="assets/f-2.jpg" alt="הלחמת צנרת נחושת"></figure>
+    <figure class="fr" data-i="2"><img src="assets/f-3.jpg" alt="מזגן מותקן בחדר גמור"></figure>
+    <div class="film-shade"></div>
+    <div class="stage-word" aria-hidden="true"><span class="on">שלד</span><span>בנייה</span><span>גמר</span></div>
+    <div class="film-text">
+      <ol class="steps">
+        <li class="on"><b>01 · שלד</b><p>מכינים את הצנרת לפי התוכניות, לפני שסוגרים קירות ותקרות.</p></li>
+        <li><b>02 · בנייה</b><p>מתאמים כל שלב מול הקבלן.</p></li>
+        <li><b>03 · גמר</b><p>חוזרים, מתקינים את המזגנים, בודקים ומוסרים.</p></li>
+      </ol>
+      <div class="prog"><i></i><span class="sundot"></span></div>
+    </div>
+  </section>
+</div>
+
+<main class="light">
+<!-- ===================== 3 · בהיקפים ===================== -->
+<section class="scale">
+  <p class="kicker">בהיקפים</p>
+  <div class="rows">
+    <div class="row"><span class="big" data-fill>עשרות</span><span class="what">בניינים, דירות<br>ופרויקטים</span></div>
+    <div class="row"><span class="big" data-fill>אלפי</span><span class="what">מזגנים<br>שהותקנו</span></div>
+    <div class="row"><span class="big" data-fill>מאות</span><span class="what">לקוחות<br>מרוצים</span></div>
+  </div>
+</section>
+
+<!-- ===================== 4 · עובדים איתנו ===================== -->
+<section class="logos">
+  <p class="kicker">עובדים איתנו</p>
+  <div class="marq"><div class="mtrack">
+    <span>יואל ויורם</span><span>התחדשות</span><span>מחלקת הביטחון עלי</span><span>יזם מירושלים</span><span>יואל ויורם</span><span>התחדשות</span><span>מחלקת הביטחון עלי</span><span>יזם מירושלים</span>
+  </div></div>
+</section>
+
+<!-- ===================== 5 · שירותים ===================== -->
+<section class="services">
+  <div class="sec-head"><p class="kicker">מה אנחנו עושים</p><h2>ארבעה שירותים, <em>צוות אחד</em></h2></div>
+  <div class="acc">
+    <article class="pane open"><img src="assets/s-1.jpg" alt=""><div class="pt"><span>01</span><h3>הכנות צנרת לפרויקטים</h3><p>צנרת מוכנה בשלב השלד, לפי התוכניות.</p></div></article>
+    <article class="pane"><img src="assets/s-2.jpg" alt=""><div class="pt"><span>02</span><h3>התקנת מערכות מיזוג</h3><p>מותקנות ונבדקות בגמר.</p></div></article>
+    <article class="pane"><img src="assets/s-3.jpg" alt=""><div class="pt"><span>03</span><h3>ייעוץ ובחירת מערכת</h3><p>איזו מערכת מתאימה לפרויקט ולתקציב, לפני שמזמינים.</p></div></article>
+    <article class="pane"><img src="assets/s-4.jpg" alt=""><div class="pt"><span>04</span><h3>מכירת מזגנים</h3><p>אספקה של המזגנים לפרויקט.</p></div></article>
+  </div>
+  <a class="tlink">לכל השירותים ←</a>
+</section>
+
+<!-- ===================== 6 · פרויקטים ===================== -->
+<section class="projects">
+  <div class="sec-head row-head"><div><p class="kicker">פרויקטים</p><h2>פרויקטים למגורים, <em>מבנימין ועד ירושלים</em></h2></div><span class="drag">גררו ←→</span></div>
+  <div class="strip" id="strip">
+    <article class="proj"><img src="assets/p-1.jpg" alt=""><div><span class="tag">הכנות צנרת</span><h3>הטרסה, עלי</h3></div></article>
+    <article class="proj"><img src="assets/p-2.jpg" alt=""><div><span class="tag">הכנות צנרת והתקנה</span><h3>ברוכין</h3></div></article>
+    <article class="proj"><img src="assets/p-3.jpg" alt=""><div><span class="tag">התקנה</span><h3>מגדלים</h3></div></article>
+    <article class="proj"><img src="assets/p-4.jpg" alt=""><div><span class="tag">הכנות צנרת</span><h3>בניין בירושלים</h3></div></article>
+    <a class="proj more"><b>לכל<br>הפרויקטים</b><i>←</i></a>
+  </div>
+</section>
+
+<!-- ===================== 7 · איך עובדים ===================== -->
+<section class="process">
+  <div class="sec-head"><p class="kicker">איך עובדים איתנו</p><h2>מהודעה ועד מסירה, <em>בחמישה שלבים</em></h2></div>
+  <div class="line-wrap">
+    <div class="vline"><i></i><span class="sundot"></span></div>
+    <ol class="pl">
+      <li><b>01</b><div><h3>שולחים לנו הודעה</h3><p>בוואטסאפ, ואפשר לצרף תוכניות.</p></div></li>
+      <li><b>02</b><div><h3>מקבלים הצעת מחיר</h3><p>לפי הפרויקט.</p></div></li>
+      <li><b>03</b><div><h3>בוחרים מערכות</h3><p>שמתאימות לפרויקט ולתקציב.</p></div></li>
+      <li><b>04</b><div><h3>מכינים צנרת בשלב השלד</h3><p>בתיאום עם הקבלן.</p></div></li>
+      <li><b>05</b><div><h3>מתקינים, בודקים ומוסרים</h3><p>בגמר.</p></div></li>
+    </ol>
+  </div>
+  <a class="pill y"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a>
+</section>
+
+<!-- ===================== 8 · שאלות ===================== -->
+<section class="faq">
+  <div class="sec-head"><p class="kicker">שאלות שיזמים שואלים</p></div>
+  <div class="qs">
+    <div><h3>באילו אזורים אתם עובדים?</h3><p>בנימין, ירושלים והמרכז. בפרויקט גדול מגיעים גם רחוק יותר.</p></div>
+    <div><h3>כמה זה עולה?</h3><p>תלוי בהיקף ובסוג המערכות. שולחים הודעה ומקבלים הצעת מחיר.</p></div>
+    <div><h3>אתם עובדים גם בבתים פרטיים?</h3><p>כן, בווילות ובבתים גדולים.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 9 · למה אויר הרים ===================== -->
+<section class="why">
+  <div class="sec-head"><p class="kicker">למה אויר הרים</p><h2>קבלנים <em>חוזרים</em> אלינו</h2></div>
+  <div class="pts">
+    <div><span>01</span><h3>סטנדרט עבודה גבוה</h3><p>עובדים לפי התוכניות, ומתאמים כל שלב.</p></div>
+    <div><span>02</span><h3>יחס אישי</h3><p>מקצועיות מלאה, ביחד עם קשר חם ואדיב.</p></div>
+    <div><span>03</span><h3>חוזרים לעוד פרויקטים</h3><p>יזמים וקבלנים שעבדו איתנו חוזרים לפרויקט הבא.</p></div>
+  </div>
+  <a class="tlink">עוד עלינו ←</a>
+</section>
+
+<!-- ===================== 10 · וילות ===================== -->
+<section class="villa">
+  <a class="vcard"><img src="assets/v-1.jpg" alt="מזגן מותקן בחדר גמור"><div class="vt"><h2>בונים וילה או בית גדול?</h2><p>מיזוג שקט ומתוכנן, שנראה טוב ועובד טוב.</p><span class="pill w">למיזוג לבתים ←</span></div></a>
+</section>
+</main>
+
+<!-- ===================== 11 · CTA סוגר ===================== -->
+<section class="close">
+  <svg class="cword" aria-hidden="true"><defs><clipPath id="cw"><text id="cwt" font-family="Telem" font-weight="900" text-anchor="middle">בואו נדבר</text></clipPath></defs><image id="cwi" href="assets/hero-street-golden.jpg" preserveAspectRatio="xMidYMid slice" clip-path="url(#cw)"/></svg>
+  <h2 class="sr">יש לכם פרויקט? בואו נדבר</h2>
+  <p class="csub">יש לכם פרויקט? שלחו הודעה, וישעי יחזור אליכם.</p>
+  <div class="cctas"><a class="pill y"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a><a class="phone2">או התקשרו: <b>054-658-9569</b></a></div>
+  <div class="stamp s2" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="circ2" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+    <text style="direction:ltr;unicode-bidi:bidi-override"><textPath href="#circ2" textLength="460" lengthAdjust="spacing">· םירה ריוא · הנקתה · תרנצ תונכה · ריוא גוזימ</textPath></text></svg><span class="sun"></span><span class="mt"></span></div>
+</section>
+
+<!-- ===================== Footer ===================== -->
+<footer class="foot">
+  <div class="fcol brand"><img src="assets/logo-header-dark.png" alt="אויר הרים"><p>הכנות צנרת והתקנות מיזוג אויר לפרויקטי מגורים.</p></div>
+  <div class="fcol"><h4>קשר</h4><a>וואטסאפ</a><a class="ltr">054-658-9569</a><a>havirharim@gmail.com</a></div>
+  <div class="fcol"><h4>אזורים</h4><span>בנימין</span><span>ירושלים</span><span>המרכז</span></div>
+  <div class="fcol"><h4>ניווט</h4><a>פרויקטים</a><a>שירותים</a><a>וילות ובתים גדולים</a><a>אודות</a><a>צור קשר</a></div>
+  <div class="legal"><a>הצהרת נגישות</a><a>מדיניות פרטיות</a><span>© אויר הרים</span></div>
+</footer>
+
+<div class="mbar"><a class="w"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;margin-inline-end:8px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>דברו איתנו</a><a class="t">חיוג</a></div>
+<script>
+const hero=document.querySelector('.hero'),st=document.querySelector('.stage'),tw=document.getElementById('tw'),tg=document.getElementById('tg'),
+ ui=document.querySelector('.ui'),cap=document.querySelector('.cap'),img=document.querySelector('.photo img'),
+ stamp=document.querySelector('.stamp');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let O={x:0,y:0},M={x:0,y:0},T=0,P=0,intro=34;
+function layout(){
+  const W=hero.clientWidth,H=hero.clientHeight,mob=W<=600,pad=mob?18:56;
+  for(const id of ['mr','bgr']){const r=document.getElementById(id);r.setAttribute('width',W);r.setAttribute('height',H);}
+  // ריווח אופטי: כל אות ממוקמת לפי הדיו שלה, כך שהרווח בין האותיות שווה בדיוק
+  const lines=mob?['אויר','הרים']:['אויר הרים'],SW=.045,GAP=.075,WS=.30;
+  const mc=document.createElement('canvas').getContext('2d');
+  const ink=(ch,f)=>{mc.font=`900 ${f}px Telem`;mc.direction='ltr';mc.textAlign='left';const m=mc.measureText(ch);return {l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight}};
+  const lay=(t,f)=>{const ch=[...t],sw=f*SW;let parts=[],w=0;ch.forEach((c,i)=>{if(c===' '){w+=f*WS;parts.push(null);return;}const k=ink(c,f);const iw=k.l+k.r+sw;parts.push({c,k,iw});w+=iw;if(i<ch.length-1&&ch[i+1]!==' ')w+=f*GAP;});return {parts,w};};
+  let wmax=0;lines.forEach(t=>wmax=Math.max(wmax,lay(t,100).w));
+  const fs=Math.min(100*(W-2*pad-(mob?6:16))/wmax,H*(mob?.24:.42)),lh=fs*.9,sw=fs*SW;
+  const l1=document.querySelector('.l1'),top=l1.offsetTop+l1.offsetHeight+(mob?18:40),base=top+fs*.74,last=base+(lines.length-1)*lh;
+  const glyphs=[];
+  lines.forEach((t,li)=>{const L=lay(t,fs);let R=W/2+L.w/2;const y=base+li*lh;const ch=[...t];
+    L.parts.forEach((p,i)=>{if(!p){R-=fs*WS;return;}const right=R-sw/2;glyphs.push({c:p.c,x:right-p.k.r,y});R-=p.iw;if(i<ch.length-1&&ch[i+1]!==' ')R-=fs*GAP;});});
+  const put=el=>{el.textContent='';el.setAttribute('font-size',fs);el.setAttribute('text-anchor','start');el.setAttribute('direction','ltr');el.removeAttribute('letter-spacing');
+    glyphs.forEach(g=>{const ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');ts.setAttribute('x',g.x);ts.setAttribute('y',g.y);ts.textContent=g.c;el.appendChild(ts);});};
+  put(tw);put(document.getElementById('two'));tw.setAttribute('stroke-width',sw);
+  if(mob){document.querySelector('.bottom').style.top=(last+34)+'px';document.querySelector('.bottom').style.bottom='auto';}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='ltr';x.textAlign='left';x.font=`900 ${fs}px Telem`;x.lineWidth=sw;x.lineJoin='round';
+  glyphs.forEach(g=>{x.fillText(g.c,g.x,g.y);x.strokeText(g.c,g.x,g.y);});
+  const d=x.getImageData(0,0,W,H).data,inside=(px,py)=>px>=0&&py>=0&&px<W&&py<H&&d[(Math.round(py)*W+Math.round(px))*4+3]>128;let best=0;
+  for(let py=base-fs*.7;py<last;py+=4)for(let px=pad;px<W-pad;px+=4){if(!inside(px,py))continue;let r=1;while(r<160&&inside(px+r,py)&&inside(px-r,py)&&inside(px,py+r)&&inside(px,py-r))r++;if(r-Math.abs(px-W/2)*.003>best){best=r;O={x:px,y:py};}}
+  air.init(W,H);scroll();
+}
+function arcs(W,cy,ry,mob){const pad=W<=600?18:56,cx=W/2,rx=(W-2*pad)/2+(W<=600?6:28);
+  const pt=(a,k=1)=>[cx+rx*k*Math.cos(a*Math.PI/180),cy+ry*k*Math.sin(a*Math.PI/180)];
+  const [x1,y1]=pt(188),[x2,y2]=pt(352);document.getElementById('arc').setAttribute('d',`M${x1},${y1} A${rx},${ry} 0 0 1 ${x2},${y2}`);
+  const [a1,b1]=pt(-66,.93),[a2,b2]=pt(-38,.93);document.getElementById('arc2').setAttribute('d',`M${a1},${b1} A${rx*.93},${ry*.93} 0 0 1 ${a2},${b2}`);
+  const [sx,sy]=pt(-128);const sd=document.getElementById('sund');sd.setAttribute('cx',sx);sd.setAttribute('cy',sy);}
+function scroll(){
+  const r=st.getBoundingClientRect(),h=innerHeight;let p=Math.min(1,Math.max(0,-r.top/(st.offsetHeight-h)));if(rm)p=p>.5?1:0;P=p;
+  const z=Math.min(1,p/.8),e=z*z*z;
+  tg.setAttribute('transform',`translate(${O.x} ${O.y}) scale(${1+e*14}) translate(${-O.x} ${-O.y})`);document.getElementById('two').style.opacity=Math.max(0,1-z*3);
+  document.getElementById('bgr').style.opacity=Math.max(0,Math.min(1,1-(z-.35)/.4));
+  ui.style.opacity=Math.max(0,1-p*3.2);
+  img.style.transform=`scale(${1.6-e*.6})`;
+  const c=Math.max(0,(p-.72)/.28);cap.style.opacity=c;cap.style.translate=`0 ${(1-c)*24}px`;
+  stamp.style.filter=`opacity(${Math.max(0,1-p*3)})`;
+}
+// המדחום: יורד מ־34° ל־23° בכניסה ובגלילה. הצילומים מתקררים מזהב לכחול
+function temp(){const t=Math.round(34-Math.min(1,P*3+ (34-intro)/11*0)*11);return t;}
+// זרמי אויר
+const air={c:document.getElementById('air'),p:[],init(W,H){const dpr=Math.min(2,devicePixelRatio||1);this.W=W;this.H=H;this.c.width=W*dpr;this.c.height=H*dpr;this.c.style.width=W+'px';this.c.style.height=H+'px';this.x=this.c.getContext('2d');this.x.setTransform(dpr,0,0,dpr,0,0);
+  const n=W<=600?22:55;this.p=Array.from({length:n},()=>this.spawn(true));},
+ spawn(any){return{x:Math.random()*this.W,y:any?Math.random()*this.H:-20,v:.6+Math.random()*1.1,l:30+Math.random()*90,a:.06+Math.random()*.16,w:Math.random()*Math.PI*2}},
+ step(t){const x=this.x;x.clearRect(0,0,this.W,this.H);x.lineCap='round';
+  for(const q of this.p){q.w+=.01;const dx=q.x-M.x,dy=q.y-M.y,dd=Math.hypot(dx,dy);let push=0;if(dd<160){push=(160-dd)/160*3;}
+   q.x+=Math.sin(q.w)*.4+(dx/dd||0)*push;q.y+=q.v+(dy/dd||0)*push*.5;
+   if(q.y>this.H+40){Object.assign(q,this.spawn(false));}
+   const g=x.createLinearGradient(q.x,q.y-q.l,q.x,q.y);g.addColorStop(0,'rgba(191,227,245,0)');g.addColorStop(1,`rgba(191,227,245,${q.a})`);
+   x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(q.x-Math.sin(q.w)*6,q.y-q.l);x.quadraticCurveTo(q.x+Math.sin(q.w)*8,q.y-q.l/2,q.x,q.y);x.stroke();}}};
+// קולאז' צף: עומק לפי העכבר וריחוף עדין
+const S={x:0,y:0};
+addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;S.tx=(e.clientX/innerWidth-.5);S.ty=(e.clientY/innerHeight-.5);});
+let start=performance.now();
+function loop(now){const t=(now-start)/1000;
+  S.x+=((S.tx||0)-S.x)*.06;S.y+=((S.ty||0)-S.y)*.06;
+  if(!rm)air.step(t);requestAnimationFrame(loop);}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',layout);document.fonts.ready.then(()=>{layout();requestAnimationFrame(loop);});
+</script>
+<script>
+// ===================== אזורים אחרי הפתיח =====================
+(()=>{
+const film=document.getElementById('film'),frs=[...film.querySelectorAll('.fr')],words=[...film.querySelectorAll('.stage-word span')],
+ steps=[...film.querySelectorAll('.steps li')],pf=film.querySelector('.prog i'),sd=film.querySelector('.prog .sundot'),prog=film.querySelector('.prog');
+let cur=0;
+function filmScroll(){const r=film.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,-r.top/(film.offsetHeight-h)));
+  const i=Math.min(2,Math.floor(p*3));if(i!==cur){cur=i;[frs,words,steps].forEach(a=>a.forEach((el,k)=>el.classList.toggle('on',k===i)));}
+  const H=prog.offsetHeight;pf.style.height=(p*100)+'%';sd.style.top=(p*H-8)+'px';}
+// "בהיקפים": המילים מתמלאות כשנכנסים
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.35});
+document.querySelectorAll('[data-fill],.rv').forEach(el=>io.observe(el));
+// שירותים: לוח נפתח במעבר עכבר או בלחיצה
+document.querySelectorAll('.pane').forEach(p=>{const open=()=>{document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('open',x===p));};p.addEventListener('mouseenter',open);p.addEventListener('click',open);});
+// פרויקטים: גרירה עם העכבר
+const strip=document.getElementById('strip');let dn=false,sx=0,sl=0;
+strip.addEventListener('pointerdown',e=>{dn=true;sx=e.clientX;sl=strip.scrollLeft;strip.style.scrollSnapType='none';strip.setPointerCapture(e.pointerId);});
+strip.addEventListener('pointermove',e=>{if(dn)strip.scrollLeft=sl-(e.clientX-sx);});
+strip.addEventListener('pointerup',()=>{dn=false;strip.style.scrollSnapType='';});
+// תהליך: הקו מתמלא והשמש יורדת לאורך השלבים
+const lw=document.querySelector('.line-wrap'),vl=lw.querySelector('.vline'),vf=vl.querySelector('i'),vs=vl.querySelector('.sundot'),lis=[...lw.querySelectorAll('.pl li')];
+function procScroll(){const r=lw.getBoundingClientRect(),h=innerHeight;const p=Math.min(1,Math.max(0,(h*.6-r.top)/r.height));vf.style.height=(p*100)+'%';vs.style.top=(p*vl.offsetHeight-8)+'px';
+  lis.forEach((li,k)=>li.classList.toggle('in',p>=k/lis.length-.02));}
+// CTA סוגר: "בואו נדבר" עם הצילום בתוך האותיות
+function closeWord(){const s=document.querySelector('.cword'),t=document.getElementById('cwt'),im=document.getElementById('cwi');const W=s.clientWidth,H=s.clientHeight;
+  im.setAttribute('width',W);im.setAttribute('height',H);t.setAttribute('x',W/2);t.setAttribute('font-size',100);
+  const fs=Math.min(100*W*.96/t.getComputedTextLength(),H*1.15);t.setAttribute('font-size',fs);t.setAttribute('y',H*.5+fs*.36);}
+function all(){filmScroll();procScroll();}
+addEventListener('scroll',all,{passive:true});addEventListener('resize',()=>{closeWord();all();});
+document.fonts.ready.then(()=>{closeWord();all();});
+document.querySelectorAll('main.light .sec-head, main.light .rows, main.light .acc, main.light .strip, main.light .qs, main.light .pts, .villa .vcard, .close .csub, .close .cctas').forEach(el=>{el.classList.add('rv');io.observe(el);});
+})();
+</script>
+</body></html>
